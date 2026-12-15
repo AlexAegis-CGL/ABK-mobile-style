@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.4.3
+@version      0.5.0
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -121,6 +121,9 @@
     font-size: 16px !important;
     min-height: 32px;
   }
+  /* Connecté : chaque lien est précédé d'une icône ; on la colle à son lien
+     (sinon l'écart de 18 px s'applique aussi entre icône et texte). */
+  #usercontainer .userlinks > img + a { margin-left: -13px; }
   #usercontainer .vertsep { display: none; }
 
   /* Déconnexion : en haut à droite, ligne du logo (déplacée par le userscript) */
@@ -229,7 +232,6 @@
   }
   #bodycontainer > * { order: 1; max-width: 100%; }
   #bodycontainer > .tipscontainer { order: 5; }
-  #bodycontainer > div[style*="clear: both"] { display: none; }
   .tipscontainer, .tipscontainer2 {
     float: none !important;
     width: 100% !important;
@@ -243,6 +245,44 @@
     float: none !important;
     width: 100% !important;
     margin-bottom: 12px;
+  }
+
+  /* ---------- Listes de catégories repliables (créées par src/mobile.js) ---------- */
+  details.abk-categ > summary {
+    display: flex; align-items: center; gap: 6px;
+    min-height: 40px;
+    padding: 8px 6px;
+    list-style: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    color: rgb(66, 127, 237);
+    -webkit-tap-highlight-color: transparent;
+  }
+  details.abk-categ > summary::-webkit-details-marker { display: none; }
+  details.abk-categ > summary img { transition: transform 0.2s; }
+  details.abk-categ[open] > summary img { transform: rotate(180deg); }
+  details.abk-categ[open] > summary { border-bottom: 1px solid rgba(0, 0, 0, 0.08); margin-bottom: 4px; }
+
+  /* ---------- Galerie d'images ---------- */
+  /* Le site range les vignettes en 5 colonnes de 150 px dans un bloc de 760 px
+     décalé de 220 px. src/mobile.js les redistribue en .abk-gal-col. */
+  .zzgallery_folderlist_picscontainer {
+    width: auto !important;
+    margin: 12px 0 0 !important;
+    padding: 6px !important;
+    display: flex !important;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .zzgallery_folderlist_picscontainer > div[style*="width: 150px"] { display: none !important; } /* colonnes d'origine, vidées */
+  .abk-gal-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .abk-gal-col .gallery_picbox { margin: 0 !important; }
+  .abk-gal-col .gallery_picbox img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 4px;
   }
 
   /* ---------- Actualités (accueil) ---------- */

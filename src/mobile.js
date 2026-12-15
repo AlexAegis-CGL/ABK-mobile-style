@@ -15,6 +15,79 @@ function moveTo(el, parent, before = null) {
   moved.push({ el, marker });
 }
 
+// ---------------------------------------------------------------------------
+// Galerie : le site livre 5 colonnes fixes de 150 px. On redistribue les
+// vignettes en 2 colonnes (3 sur grand téléphone/tablette), dans l'ordre de
+// lecture d'origine (ligne par ligne), chacune dans la colonne la plus courte.
+
+function rebuildGallery() {
+  document.querySelectorAll('.zzgallery_folderlist_picscontainer').forEach((box) => {
+    if (box.dataset.abkGallery) return;
+    const srcCols = [...box.children].filter((c) => c.querySelector('.gallery_picbox'));
+    if (!srcCols.length) return;
+    box.dataset.abkGallery = '1';
+
+    // Ordre de lecture : 1re vignette de chaque colonne, puis 2e, etc.
+    const lists = srcCols.map((c) => [...c.querySelectorAll('.gallery_picbox')]);
+    const items = [];
+    for (let i = 0; lists.some((l) => i < l.length); i++) {
+      lists.forEach((l) => { if (l[i]) items.push(l[i]); });
+    }
+
+    const n = window.innerWidth >= 560 ? 3 : 2;
+    const cols = [];
+    const heights = [];
+    for (let i = 0; i < n; i++) {
+      const col = document.createElement('div');
+      col.className = 'abk-gal-col';
+      box.appendChild(col);
+      cols.push(col);
+      heights.push(0);
+    }
+    items.forEach((item) => {
+      const img = item.querySelector('img');
+      // Hauteur relative : vraie proportion si l'image est chargée, sinon ~4/3
+      const ratio = img && img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1.3;
+      const k = heights.indexOf(Math.min(...heights));
+      moveTo(item, cols[k]);
+      heights[k] += ratio;
+    });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Listes de catégories (Images, Shopping…) : repliées dans un menu
+// déployable dont le titre est la catégorie sélectionnée. Seules les entrées
+// de catégorie sont repliées : un formulaire de recherche voisin reste visible.
+
+const CATEG_ICON = 'https://abkingdom.com/images/main/icons/control_down_blue.png';
+
+function collapseCategories() {
+  document.querySelectorAll('.categlistcontainer').forEach((list) => {
+    if (list.dataset.abkCateg) return;
+    const entries = [...list.children].filter((c) => c.matches('.categactive, .categinactive'));
+    if (entries.length < 4) return; // liste courte : rien à replier
+    list.dataset.abkCateg = '1';
+
+    const active = list.querySelector('.categactive');
+    const activeLink = active && (active.querySelector('.categlabelselected a') || active.querySelector(':scope > a') || active.querySelector('a'));
+    const name = activeLink ? textOf(activeLink) : 'Catégories';
+
+    const details = document.createElement('details');
+    details.className = 'abk-categ';
+    const summary = document.createElement('summary');
+    const label = document.createElement('span');
+    label.textContent = name;
+    const icon = document.createElement('img');
+    icon.src = CATEG_ICON;
+    icon.alt = '';
+    summary.append(label, icon);
+    details.appendChild(summary);
+    list.insertBefore(details, entries[0]);
+    entries.forEach((e) => moveTo(e, details));
+  });
+}
+
 function restoreAll() {
   while (moved.length) {
     const { el, marker } = moved.pop();
@@ -22,7 +95,9 @@ function restoreAll() {
     marker.remove();
     delete el.dataset.abkMoved;
   }
-  document.querySelectorAll('.abk-flags').forEach((w) => w.remove());
+  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ').forEach((w) => w.remove());
+  document.querySelectorAll('[data-abk-gallery]').forEach((b) => delete b.dataset.abkGallery);
+  document.querySelectorAll('[data-abk-categ]').forEach((b) => delete b.dataset.abkCateg);
 }
 
 function isLogout(a) {
@@ -202,6 +277,8 @@ function update() {
   if (MOBILE.matches) {
     safe('en-tête', applyMobileLayout);
     safe('formulaires', modernizeForms); // une seule fois par élément (marqueurs data-abk-*)
+    safe('galerie', rebuildGallery);
+    safe('catégories', collapseCategories);
   } else {
     safe('restauration', restoreAll);
   }
