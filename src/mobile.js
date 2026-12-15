@@ -192,14 +192,20 @@ function modernizeForms() {
   });
 }
 
+// Chaque étape est isolée : si l'une plante sur une page à la structure
+// inattendue, les autres s'appliquent quand même.
+function safe(label, fn) {
+  try { fn(); } catch (e) { console.warn('[ABK Mobile] ' + label + ' :', e); }
+}
+
 function update() {
   if (MOBILE.matches) {
-    applyMobileLayout();
-    modernizeForms(); // une seule fois par élément (marqueurs data-abk-*)
+    safe('en-tête', applyMobileLayout);
+    safe('formulaires', modernizeForms); // une seule fois par élément (marqueurs data-abk-*)
   } else {
-    restoreAll();
+    safe('restauration', restoreAll);
   }
-  SCROLL_STRIPS.forEach(watchScroll);
+  SCROLL_STRIPS.forEach((s) => safe('défilement', () => watchScroll(s)));
 }
 
 if (document.readyState === 'loading') {

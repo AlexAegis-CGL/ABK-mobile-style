@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ABK Mobile
 // @namespace    abk-mobile
-// @version      0.4.1
+// @version      0.4.3
 // @description  Surcouche non officielle pour une lecture confortable sur téléphone.
 // @match        https://abkingdom.com/*
 // @match        https://www.abkingdom.com/*
@@ -247,14 +247,20 @@
     });
   }
   
+  // Chaque étape est isolée : si l'une plante sur une page à la structure
+  // inattendue, les autres s'appliquent quand même.
+  function safe(label, fn) {
+    try { fn(); } catch (e) { console.warn('[ABK Mobile] ' + label + ' :', e); }
+  }
+  
   function update() {
     if (MOBILE.matches) {
-      applyMobileLayout();
-      modernizeForms(); // une seule fois par élément (marqueurs data-abk-*)
+      safe('en-tête', applyMobileLayout);
+      safe('formulaires', modernizeForms); // une seule fois par élément (marqueurs data-abk-*)
     } else {
-      restoreAll();
+      safe('restauration', restoreAll);
     }
-    SCROLL_STRIPS.forEach(watchScroll);
+    SCROLL_STRIPS.forEach((s) => safe('défilement', () => watchScroll(s)));
   }
   
   if (document.readyState === 'loading') {
