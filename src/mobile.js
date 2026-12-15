@@ -165,8 +165,10 @@ function restoreAll() {
     movedNodes.delete(el);
     if (el.dataset) delete el.dataset.abkMoved;
   }
-  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar, .abk-product-specs, .abk-spec').forEach((w) => w.remove());
-    document.querySelectorAll('[data-abk-shop]').forEach((e) => delete e.dataset.abkShop);
+  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar, .abk-product-specs, .abk-spec, .abk-doc-head, .abk-doc-info, .abk-doc-date').forEach((w) => w.remove());
+    document.querySelectorAll('[data-abk-doc]').forEach((e) => delete e.dataset.abkDoc);
+  document.querySelectorAll('.abk-doc-meta, .abk-doc-stats').forEach((e) => e.classList.remove('abk-doc-meta', 'abk-doc-stats'));
+  document.querySelectorAll('[data-abk-shop]').forEach((e) => delete e.dataset.abkShop);
   document.querySelectorAll('.abk-best, .abk-shop, .abk-shop-title, .abk-shop-stats, .abk-shop-flag, .abk-shop-address').forEach((e) => e.classList.remove('abk-best', 'abk-shop', 'abk-shop-title', 'abk-shop-stats', 'abk-shop-flag', 'abk-shop-address'));
   document.querySelectorAll('.abk-product, .abk-product-stats').forEach((e) => e.classList.remove('abk-product', 'abk-product-stats'));
   document.querySelectorAll('[data-abk-product]').forEach((e) => delete e.dataset.abkProduct);
@@ -510,6 +512,39 @@ function layoutShops() {
   });
 }
 
+// Lecture, page d'une histoire : à côté de l'avatar, « Ajouté le … » sur une
+// ligne, puis pictos et notation, puis vues ; description, tags et
+// vérifications ensuite sur toute la largeur.
+function layoutDocHeader() {
+  document.querySelectorAll('#bodycontainer .partbox').forEach((pb) => {
+    if (pb.dataset.abkDoc) return;
+    const author = pb.querySelector(':scope > .authorboxmed');
+    const meta = pb.querySelector(':scope > div[style*="margin-left: 110px"]');
+    const stats = [...pb.children].find((c) => /float:\s*right/.test(c.getAttribute('style') || '')
+      && c.querySelector('a[href*="#comments"]'));
+    if (!author || !meta || !stats) return;
+    const dateNode = [...meta.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    pb.dataset.abkDoc = '1';
+    meta.classList.add('abk-doc-meta');
+    stats.classList.add('abk-doc-stats');
+
+    const head = document.createElement('div');
+    head.className = 'abk-doc-head';
+    pb.insertBefore(head, author);
+    moveTo(author, head);
+    const info = document.createElement('div');
+    info.className = 'abk-doc-info';
+    head.appendChild(info);
+    if (dateNode) {
+      const date = document.createElement('div');
+      date.className = 'abk-doc-date';
+      info.appendChild(date);
+      moveTo(dateNode, date);
+    }
+    moveTo(stats, info);
+  });
+}
+
 function modernizeForms() {
   document.querySelectorAll('#bodycontainer form').forEach((form) => {
     if (form.querySelector('input[type="password"]')) return; // connexion : on n'y touche pas
@@ -543,6 +578,7 @@ function update() {
     safe('fiche produit', layoutProductItem);
     safe('meilleurs produits', markBestProducts);
     safe('boutiques', layoutShops);
+    safe('histoire', layoutDocHeader);
     safe('filtres', collapseFilters); // après modernizeForms (cible form.abk-form)
   } else {
     safe('restauration', restoreAll);
