@@ -185,6 +185,8 @@ function modernizeForms() {
     // un champ caché nommé « name » qui masque form.name.
     if (/^gopage/.test(form.getAttribute('name') || '') || form.closest('.pagejump')) return;
     form.classList.add('abk-form');
+    const box = form.closest('.formbox');
+    if (box) box.classList.add('abk-form-box'); // cadre jaune pâle des recherches dépliables
     form.querySelectorAll(FIELD_SEL).forEach(enhanceField);
     form.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(enhanceCheck);
   });

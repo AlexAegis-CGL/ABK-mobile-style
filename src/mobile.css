@@ -287,7 +287,13 @@
   .title_big1 { width: 100% !important; font-size: 22px !important; }
 
   /* ---------- Formulaires de recherche (préparés par src/mobile.js) ---------- */
-  .abk-form fieldset { border: none !important; padding: 0 !important; margin: 0 0 8px !important; width: auto !important; }
+  /* Cadre jaune des recherches dépliables : conservé, avec plus de marge
+     latérale pour que les champs respirent. Seul le fond jaune pâle
+     intérieur (fieldset, plus bas) est retiré. */
+  .abk-form-box { padding: 6px 12px !important; }
+  /* Marge latérale dans les cadres gris (Annonces, Shopping, Sites web) */
+  .categlistcontainer .abk-form { padding: 4px 8px 8px !important; }
+  .abk-form fieldset { border: none !important; padding: 0 !important; margin: 0 0 8px !important; width: auto !important; background: none !important; }
   .abk-form legend { display: none; }
   .abk-form dl { margin: 0 !important; width: auto !important; }
   .abk-form dt, .abk-form dd {
