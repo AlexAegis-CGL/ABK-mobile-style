@@ -1,16 +1,16 @@
 /* ==UserStyle==
-@name         ABKingdom Mobile
-@namespace    abkingdom-mobile
-@version      0.1.0
-@description  Surcouche non officielle qui rend abkingdom.com lisible sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
+@name         ABK Mobile
+@namespace    abk-mobile
+@version      0.2.0
+@description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
-@updateURL    https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abkingdom-mobile.user.css
+@updateURL    https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abk-mobile.user.css
 ==/UserStyle== */
 
 @-moz-document domain("abkingdom.com") {
 /*
- * ABKingdom Mobile — surcouche CSS
+ * ABK Mobile — surcouche CSS
  * Source unique : build.mjs l'injecte dans le userscript et le userstyle.
  * Tout est limité aux écrans étroits : sur ordinateur, le site reste intact.
  */
@@ -60,7 +60,7 @@
     margin-right: 0 !important;
   }
 
-  /* ---------- Barrière d'âge ---------- */
+  /* ---------- Page d'avertissement d'entrée ---------- */
   #warningcontainer {
     position: fixed !important;
     inset: 0 !important;

@@ -1,10 +1,10 @@
-# ABKingdom Mobile
+# ABK Mobile
 
-Surcouche **non officielle** qui rend [abkingdom.com](https://abkingdom.com/) lisible sur téléphone,
-sans toucher au site : tout se passe dans votre navigateur, via un *userscript* ou un *userstyle*.
+Surcouche **non officielle** qui rend le site ABK lisible sur téléphone, sans toucher au site :
+tout se passe dans votre navigateur, via un *userscript* ou un *userstyle*.
 
-> Projet indépendant, sans lien avec ABKingdom. Le site est réservé aux adultes (18+) ;
-> la surcouche ne contourne rien (la page d'avertissement d'âge est simplement remise en forme).
+> Projet indépendant, sans lien avec le site ni ses propriétaires. La surcouche ne fait que
+> remettre en forme l'affichage : elle ne contourne et ne modifie aucune fonctionnalité.
 
 ## Pourquoi un userscript plutôt qu'un simple CSS ?
 
@@ -16,7 +16,7 @@ qui forcent la largeur de l'appareil.
 
 ## Ce que fait la surcouche (écrans ≤ 820 px uniquement)
 
-- Page d'avertissement d'âge sur une colonne, gros boutons.
+- Page d'avertissement d'entrée sur une colonne, gros boutons.
 - En-tête compact : logo, recherche pleine largeur, liens de connexion ; bannière 468×60 masquée.
 - Menu principal et onglets de section en **bande défilante horizontale**.
 - Mise en page sur une colonne : le contenu d'abord, la barre latérale (connexion, pub, traduction…) ensuite.
@@ -29,24 +29,24 @@ Sur ordinateur (> 820 px), rien ne change.
 ## Installation
 
 Liens d'installation directs (à ouvrir avec le gestionnaire déjà installé) :
-- Userscript : <https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abkingdom-mobile.user.js>
-- Userstyle : <https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abkingdom-mobile.user.css>
+- Userscript : <https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abk-mobile.user.js>
+- Userstyle : <https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abk-mobile.user.css>
 
 Les mises à jour arrivent automatiquement quand la `version` augmente.
 
 ### Android — Firefox (recommandé)
 1. Installez l'extension **Tampermonkey** ou **Violentmonkey** depuis les modules de Firefox.
-2. Ouvrez le lien *raw* de [`dist/abkingdom-mobile.user.js`](dist/abkingdom-mobile.user.js) : le gestionnaire propose l'installation.
+2. Ouvrez le lien du userscript ci-dessus : le gestionnaire propose l'installation.
 
 Autres navigateurs Android acceptant les extensions (Kiwi, Edge Canary, Lemur…) : même principe.
 
 ### iPhone / iPad — Safari
 1. Installez l'app gratuite **Userscripts** (App Store) et activez-la dans *Réglages → Safari → Extensions*.
-2. Ouvrez [`dist/abkingdom-mobile.user.js`](dist/abkingdom-mobile.user.js) dans Safari et installez-le via l'extension.
+2. Ouvrez le lien du userscript dans Safari et installez-le via l'extension.
 
 ### Ordinateur
 - Userscript : Tampermonkey / Violentmonkey, comme ci-dessus.
-- CSS seul : extension **Stylus**, puis ouvrez [`dist/abkingdom-mobile.user.css`](dist/abkingdom-mobile.user.css).
+- CSS seul : extension **Stylus**, puis ouvrez le lien du userstyle.
 
 ## Développement
 

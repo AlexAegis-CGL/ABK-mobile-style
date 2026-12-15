@@ -1,4 +1,4 @@
-// Génère dist/abkingdom-mobile.user.js et dist/abkingdom-mobile.user.css
+// Génère dist/abk-mobile.user.js et dist/abk-mobile.user.css
 // à partir de src/mobile.css.  Usage : node build.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
@@ -6,20 +6,20 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const css = readFileSync('src/mobile.css', 'utf8');
 const version = pkg.version;
 const RAW = 'https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist';
-const desc ='Surcouche non officielle qui rend abkingdom.com lisible sur téléphone.';
+const desc ='Surcouche non officielle pour une lecture confortable sur téléphone.';
 
 mkdirSync('dist', { recursive: true });
 
 const userscript = `// ==UserScript==
-// @name         ABKingdom Mobile
-// @namespace    abkingdom-mobile
+// @name         ABK Mobile
+// @namespace    abk-mobile
 // @version      ${version}
 // @description  ${desc}
 // @match        https://abkingdom.com/*
 // @match        https://www.abkingdom.com/*
 // @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
-// @updateURL    ${RAW}/abkingdom-mobile.user.js
-// @downloadURL  ${RAW}/abkingdom-mobile.user.js
+// @updateURL    ${RAW}/abk-mobile.user.js
+// @downloadURL  ${RAW}/abk-mobile.user.js
 // @run-at       document-start
 // @grant        none
 // ==/UserScript==
@@ -67,13 +67,13 @@ const userscript = `// ==UserScript==
 `;
 
 const userstyle = `/* ==UserStyle==
-@name         ABKingdom Mobile
-@namespace    abkingdom-mobile
+@name         ABK Mobile
+@namespace    abk-mobile
 @version      ${version}
 @description  ${desc} (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
-@updateURL    ${RAW}/abkingdom-mobile.user.css
+@updateURL    ${RAW}/abk-mobile.user.css
 ==/UserStyle== */
 
 @-moz-document domain("abkingdom.com") {
@@ -81,6 +81,6 @@ ${css}
 }
 `;
 
-writeFileSync('dist/abkingdom-mobile.user.js', userscript);
-writeFileSync('dist/abkingdom-mobile.user.css', userstyle);
+writeFileSync('dist/abk-mobile.user.js', userscript);
+writeFileSync('dist/abk-mobile.user.css', userstyle);
 console.log(`Build ${version} OK -> dist/`);

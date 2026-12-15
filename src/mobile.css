@@ -1,5 +1,5 @@
 /*
- * ABKingdom Mobile — surcouche CSS
+ * ABK Mobile — surcouche CSS
  * Source unique : build.mjs l'injecte dans le userscript et le userstyle.
  * Tout est limité aux écrans étroits : sur ordinateur, le site reste intact.
  */
@@ -49,7 +49,7 @@
     margin-right: 0 !important;
   }
 
-  /* ---------- Barrière d'âge ---------- */
+  /* ---------- Page d'avertissement d'entrée ---------- */
   #warningcontainer {
     position: fixed !important;
     inset: 0 !important;

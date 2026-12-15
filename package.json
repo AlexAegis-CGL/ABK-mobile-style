@@ -1,8 +1,8 @@
 {
-  "name": "abkingdom-mobile",
-  "version": "0.1.0",
+  "name": "abk-mobile",
+  "version": "0.2.0",
   "private": true,
-  "description": "Surcouche CSS/userscript non officielle pour rendre abkingdom.com lisible sur mobile",
+  "description": "Surcouche CSS/userscript non officielle pour une lecture confortable sur mobile",
   "type": "module",
   "scripts": {
     "build": "node build.mjs"
