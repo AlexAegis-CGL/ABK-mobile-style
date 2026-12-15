@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.6.3
+@version      0.6.4
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -394,17 +394,17 @@
 
   /* ---------- Évènements (classes posées par src/mobile.js) ---------- */
   .abk-event { overflow: hidden; padding-bottom: 4px; }
-  /* Ligne 1 : titre (une ligne, « … » si trop long) ; ligne 2 : état */
+  /* Titre sur une ligne (« … » si trop long) */
   .abk-event-title {
-    display: flex !important; flex-direction: column; align-items: flex-start; gap: 4px;
-    margin: 0 0 6px !important;
-  }
-  .abk-event-title > a {
-    display: block; max-width: 100%;
+    display: block !important;
+    margin: 0 0 2px !important;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .abk-event-title > span {
-    font-size: 13px; padding: 2px 10px; border-radius: 999px;
+  .abk-event-title > a { display: inline; }
+  /* Cartouche d'état, en tête de la ligne des pictos */
+  .abk-event-state {
+    flex: 0 0 auto; margin-right: 6px;
+    font-size: 12px; padding: 2px 10px; border-radius: 999px;
   }
   .abk-event-stats {
     float: none !important; clear: both;

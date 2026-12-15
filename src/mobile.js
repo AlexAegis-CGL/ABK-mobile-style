@@ -142,7 +142,7 @@ function restoreAll() {
   }
   document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar').forEach((w) => w.remove());
     document.querySelectorAll('[data-abk-event]').forEach((e) => delete e.dataset.abkEvent);
-  document.querySelectorAll('.abk-event, .abk-event-title, .abk-event-stats').forEach((e) => e.classList.remove('abk-event', 'abk-event-title', 'abk-event-stats'));
+  document.querySelectorAll('.abk-event, .abk-event-title, .abk-event-stats, .abk-event-state').forEach((e) => e.classList.remove('abk-event', 'abk-event-title', 'abk-event-stats', 'abk-event-state'));
   document.querySelectorAll('[data-abk-fold]').forEach((f) => delete f.dataset.abkFold);
   document.querySelectorAll('[data-abk-gallery]').forEach((b) => delete b.dataset.abkGallery);
   document.querySelectorAll('[data-abk-categ]').forEach((b) => delete b.dataset.abkCateg);
@@ -351,6 +351,12 @@ function layoutEvents() {
     if (stats) {
       stats.classList.add('abk-event-stats');
       moveTo(stats, item);
+      // l'état (« En ce moment », « Terminé ») ouvre la ligne des pictos
+      const state = title.querySelector(':scope > span');
+      if (state) {
+        state.classList.add('abk-event-state');
+        moveTo(state, stats, stats.firstChild);
+      }
     }
   });
 }
