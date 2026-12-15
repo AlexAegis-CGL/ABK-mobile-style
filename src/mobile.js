@@ -177,6 +177,8 @@ function restoreAll() {
   document.querySelectorAll('.abk-classified, .abk-classified-actions').forEach((e) => e.classList.remove('abk-classified', 'abk-classified-actions'));
   document.querySelectorAll('[data-abk-event]').forEach((e) => delete e.dataset.abkEvent);
   document.querySelectorAll('.abk-event, .abk-event-title, .abk-event-stats, .abk-event-state').forEach((e) => e.classList.remove('abk-event', 'abk-event-title', 'abk-event-stats', 'abk-event-state'));
+  const ABK_MARKS = ['abk-msg', 'abk-msg-date', 'abk-msg-text', 'abk-review', 'abk-review-img', 'abk-review-pros', 'abk-evals'];
+  document.querySelectorAll(ABK_MARKS.map((c) => '.' + c).join(', ')).forEach((e) => e.classList.remove(...ABK_MARKS));
   document.querySelectorAll('[data-abk-fold]').forEach((f) => delete f.dataset.abkFold);
   document.querySelectorAll('[data-abk-gallery]').forEach((b) => delete b.dataset.abkGallery);
   document.querySelectorAll('[data-abk-categ]').forEach((b) => delete b.dataset.abkCateg);
@@ -545,6 +547,43 @@ function layoutDocHeader() {
   });
 }
 
+// Messagerie, conversation : chaque message = [date flottante à droite,
+// .authorboxsmall flottant à gauche, texte avec margin-left 100px]. On marque
+// les trois pour les placer en grille (profil + date sur une ligne, texte dessous).
+function markMessages() {
+  document.querySelectorAll('#bodycontainer .authorboxsmall').forEach((author) => {
+    const box = author.parentElement;
+    if (!box || box.classList.contains('abk-msg')) return;
+    const kids = [...box.children];
+    const date = kids.find((c) => c !== author && /float:\s*right/.test(c.getAttribute('style') || '') && c.querySelector('.title4'));
+    const text = kids.find((c) => /margin-left:\s*100px/.test(c.getAttribute('style') || ''));
+    if (!date || !text) return;
+    box.classList.add('abk-msg');
+    date.classList.add('abk-msg-date');
+    text.classList.add('abk-msg-text');
+  });
+}
+
+// Profil, onglet « Tests de produits » : image flottante de 250 px et
+// Pour/Contre décalés de 265 px ; on les marque pour les empiler.
+function markProdReviews() {
+  if (!/^\/user\/prodreviews/.test(location.pathname)) return;
+  document.querySelectorAll('#bodycontainer .partbox div[style*="margin-left: 265px"]').forEach((pros) => {
+    const head = pros.parentElement;
+    const img = [...head.children].find((c) => /width:\s*250px/.test(c.getAttribute('style') || ''));
+    if (!img || !head.parentElement) return;
+    head.parentElement.classList.add('abk-review');
+    img.classList.add('abk-review-img');
+    pros.classList.add('abk-review-pros');
+  });
+}
+
+// Profil, onglet « Commentaires » : récapitulatif des notes et de la confiance
+function markEvaluations() {
+  const d = document.getElementById('commentsdetails');
+  if (d) d.classList.add('abk-evals');
+}
+
 function modernizeForms() {
   document.querySelectorAll('#bodycontainer form').forEach((form) => {
     if (form.querySelector('input[type="password"]')) return; // connexion : on n'y touche pas
@@ -579,6 +618,9 @@ function update() {
     safe('meilleurs produits', markBestProducts);
     safe('boutiques', layoutShops);
     safe('histoire', layoutDocHeader);
+    safe('messages', markMessages);
+    safe('tests de produits', markProdReviews);
+    safe('évaluations', markEvaluations);
     safe('filtres', collapseFilters); // après modernizeForms (cible form.abk-form)
   } else {
     safe('restauration', restoreAll);
