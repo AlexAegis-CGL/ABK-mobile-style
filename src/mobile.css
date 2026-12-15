@@ -412,19 +412,8 @@
   }
   .abk-classified-row .classified_contentboxinfo { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
   .abk-classified-row .classified_contentboxinfo br { display: none; }
-  .abk-classified-row .authorboxmed {
-    float: none !important; width: auto !important; margin: 0 !important;
-    flex: 0 0 auto;
-    display: flex; align-items: center; gap: 6px;
-    /* pastille : on garde le fond du site (couleur selon le profil) */
-    min-height: 0 !important; padding: 3px 10px 3px 3px !important;
-    border-radius: 999px !important; font-size: 13px;
-  }
-  .abk-classified-row .authorboxmed br { display: none; }
-  .abk-classified-row .authorboxmed img {
-    width: 32px !important; height: 32px !important; margin: 0 !important;
-    border-radius: 50%; object-fit: cover; display: block;
-  }
+  /* Bloc profil : apparence d'origine, seulement sorti de son flottement */
+  .abk-classified-row .authorboxmed { float: none !important; margin: 0 !important; flex: 0 0 auto; }
   .abk-classified .classified_contentbox > div[style*="margin-right"] {
     margin: 10px 0 12px !important;
   }
