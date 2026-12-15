@@ -30,7 +30,8 @@
     width: auto !important;
     max-width: 100% !important;
   }
-  [style*="margin-left: 400px"], [style*="margin-left: 205px"],
+  [style*="margin-left: 400px"], [style*="margin-left: 220px"],
+  [style*="margin-left: 205px"],
   [style*="margin-left: 120px"], [style*="margin-left: 100px"],
   [style*="margin-left: 80px"] {
     margin-left: 0 !important;
@@ -348,10 +349,37 @@
   .title3 { margin-right: 0 !important; }
 
   /* ---------- Pagination ---------- */
+  /* Sur une seule ligne : pas de libellé « Pages : », cases de 36 px,
+     liste déroulante poussée à droite ; défilement horizontal en dernier recours */
   .pagejump { width: 100% !important; }
-  .pagejump ul { display: flex !important; flex-wrap: wrap; gap: 6px; padding: 0 !important; width: auto !important; }
-  .pagejump li { float: none !important; }
-  .pagejump a, .pagejump li.pageboxcurrent { min-width: 44px !important; display: inline-block; }
+  .pagejump ul {
+    display: flex !important; flex-wrap: nowrap; align-items: center; gap: 4px;
+    padding: 0 !important; margin: 0 !important; width: auto !important;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .pagejump ul::-webkit-scrollbar { display: none; }
+  .pagejump li { float: none !important; flex: 0 0 auto; margin: 0 !important; }
+  .pagejump li.pageboxinfo:first-child { display: none; }
+  .pagejump li.pageboxinfo { padding: 0 2px !important; }
+  .pagejump a, .pagejump li.pageboxcurrent {
+    min-width: 36px !important; min-height: 36px; box-sizing: border-box;
+    display: flex !important; align-items: center; justify-content: center;
+    padding: 0 6px !important;
+  }
+  .pagejump li.pageboxform { margin-left: auto !important; padding: 0 !important; }
+  .pagejump select { height: 36px; font-size: 14px; }
+
+  /* Barre de tri (« Les plus récents | Les plus populaires | … »), repérée par src/mobile.js */
+  .abk-sortbar {
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 0 10px;
+    margin: 4px 0 10px !important;
+    overflow-x: auto; scrollbar-width: none;
+    white-space: nowrap; font-size: 14px;
+  }
+  .abk-sortbar::-webkit-scrollbar { display: none; }
+  .abk-sortbar .vertsep { display: none; }
+  .abk-sortbar > a, .abk-sortbar > b { display: inline-flex; align-items: center; min-height: 36px; }
+  .abk-sortbar > img { margin-left: -10px; }
 
   /* ---------- Formulaires (connexion, inscription…) ---------- */
   form.form1, #loginform { width: 100% !important; padding: 0 !important; }

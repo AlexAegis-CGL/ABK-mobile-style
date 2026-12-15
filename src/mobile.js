@@ -140,8 +140,8 @@ function restoreAll() {
     marker.remove();
     delete el.dataset.abkMoved;
   }
-  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters').forEach((w) => w.remove());
-  document.querySelectorAll('[data-abk-fold]').forEach((f) => delete f.dataset.abkFold);
+  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar').forEach((w) => w.remove());
+    document.querySelectorAll('[data-abk-fold]').forEach((f) => delete f.dataset.abkFold);
   document.querySelectorAll('[data-abk-gallery]').forEach((b) => delete b.dataset.abkGallery);
   document.querySelectorAll('[data-abk-categ]').forEach((b) => delete b.dataset.abkCateg);
 }
@@ -299,6 +299,41 @@ function enhanceCheck(input) {
   sync();
 }
 
+// Barres de tri (« Les plus récents | Les préférés | Trier par nom ») :
+// suite de liens « ?sort=N » (et du choix courant en <b>) séparés par des
+// .vertsep. Elle est regroupée dans un conteneur à elle (sur Lecture, elle
+// partage son bloc avec la liste). Les fiches, qui ont aussi des .vertsep et
+// des liens « sort=…#comments », ne correspondent pas.
+const SORT_HREF = /[?&]sort=\d+(&|$)/;
+
+function isSortRunNode(n) {
+  if (n.nodeType === 3) return !n.textContent.trim();
+  if (n.nodeType !== 1) return false;
+  if (n.matches('span.vertsep, b, img')) return true;
+  return n.tagName === 'A' && SORT_HREF.test(n.getAttribute('href') || '');
+}
+
+function markSortBars() {
+  document.querySelectorAll('#bodycontainer .vertsep').forEach((sep) => {
+    if (sep.closest('.abk-sortbar, #usercontainer')) return;
+    // étend la suite autour du séparateur
+    let first = sep;
+    while (first.previousSibling && isSortRunNode(first.previousSibling)) first = first.previousSibling;
+    let last = sep;
+    while (last.nextSibling && isSortRunNode(last.nextSibling)) last = last.nextSibling;
+    const run = [];
+    for (let n = first; n; n = n.nextSibling) { run.push(n); if (n === last) break; }
+    const links = run.filter((n) => n.tagName === 'A');
+    const options = run.filter((n) => n.tagName === 'A' || n.tagName === 'B');
+    if (links.length < 1 || options.length < 2) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'abk-sortbar';
+    sep.parentNode.insertBefore(bar, first);
+    run.filter((n) => n.nodeType === 1).forEach((n) => moveTo(n, bar));
+  });
+}
+
 function modernizeForms() {
   document.querySelectorAll('#bodycontainer form').forEach((form) => {
     if (form.querySelector('input[type="password"]')) return; // connexion : on n'y touche pas
@@ -325,6 +360,7 @@ function update() {
     safe('formulaires', modernizeForms); // une seule fois par élément (marqueurs data-abk-*)
     safe('galerie', rebuildGallery);
     safe('catégories', collapseCategories);
+    safe('tri', markSortBars);
     safe('filtres', collapseFilters); // après modernizeForms (cible form.abk-form)
   } else {
     safe('restauration', restoreAll);
