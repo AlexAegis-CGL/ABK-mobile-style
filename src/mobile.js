@@ -215,6 +215,12 @@ function applyMobileLayout() {
     links.parentNode.insertBefore(row, links.nextSibling);
     flags.forEach((a) => moveTo(a, row));
   }
+
+  // 4. Boutons : l'icône qui précède chaque lien passe dans le lien
+  [...links.children].forEach((img) => {
+    const a = img.nextElementSibling;
+    if (img.tagName === 'IMG' && a && a.tagName === 'A') moveTo(img, a, a.firstChild);
+  });
 }
 
 // Ombre de défilement : la retire quand on est au bout (ou quand tout tient

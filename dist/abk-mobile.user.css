@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.8.6
+@version      0.8.7
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -111,41 +111,49 @@
     padding-top: 0 !important;
     height: auto !important;
   }
-  /* Liens du compte (pseudo, Activités, Messages…) : cibles tactiles plus grandes */
+  /* Liens du compte (pseudo, Activités, Messages…) : vrais boutons.
+     Le userscript place l'icône de chaque lien dans le bouton. */
   #usercontainer .userlinks {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px;
-    padding: 2px 0 0;
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 6px;
+    padding: 4px 0 2px;
   }
-  #usercontainer .userlinks a {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 4px 2px;
-    font-size: 16px !important;
-    min-height: 32px;
+  #usercontainer .userlinks > img { display: none; } /* icône restée hors du lien (style seul) */
+  #usercontainer .userlinks > a,
+  #topcontainerbox a.abk-logout {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 38px; padding: 0 10px !important;
+    border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 8px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    font-size: 15px !important; text-decoration: none !important;
+    white-space: nowrap;
   }
-  /* Connecté : chaque lien est précédé d'une icône ; on la colle à son lien
-     (sinon l'écart de 18 px s'applique aussi entre icône et texte). */
-  #usercontainer .userlinks > img + a { margin-left: -13px; }
+  #usercontainer .userlinks > a { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+  #usercontainer .userlinks > a:active,
+  #topcontainerbox a.abk-logout:active { background: rgba(255, 255, 255, 0.95); }
+  #usercontainer .userlinks > a img { flex: 0 0 auto; }
   #usercontainer .vertsep { display: none; }
-  /* Pastille de notification (ex. messages non lus) : collée à son lien,
-     sur la même ligne */
-  #usercontainer .userlinks { flex-wrap: nowrap; }
+  /* Pastille de notification (messages non lus) : sur le coin haut droit
+     du bouton Messages */
   #usercontainer .userlinks .littlebox {
     float: none !important; flex: 0 0 auto;
-    margin: 0 0 0 -14px !important;
+    align-self: flex-start; position: relative; z-index: 1;
+    margin: -6px 0 0 -22px !important; /* -6 px d'écart + 16 px sur le bouton */
     padding: 0 6px !important; min-width: 18px; text-align: center;
     line-height: 18px; border-radius: 9px; font-size: 12px;
   }
 
   /* Déconnexion : en haut à droite, ligne du logo (déplacée par le userscript) */
-  #topcontainerbox a.abk-logout {
-    margin-left: auto;
-    padding: 8px 2px;
-    font-size: 15px;
-  }
+  #topcontainerbox a.abk-logout { margin-left: auto; }
 
-  /* Drapeaux : ligne à part sous les liens (créée par le userscript) */
-  .abk-flags { display: flex; gap: 16px; padding: 0 0 4px; }
-  .abk-flags a { display: inline-block; padding: 2px; line-height: 0; }
+  /* Drapeaux : cartouche sous les boutons (créé par le userscript) */
+  .abk-flags {
+    display: inline-flex; align-self: flex-start; gap: 4px;
+    margin: 4px 0; padding: 2px 4px;
+    border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 8px;
+    background: rgba(255, 255, 255, 0.75);
+  }
+  .abk-flags a { display: inline-flex; align-items: center; padding: 8px 8px; line-height: 0; }
   .abk-flags img { width: 22px !important; height: auto !important; }
 
   /* Recherche : déplacée en haut du pied de page par le userscript.
