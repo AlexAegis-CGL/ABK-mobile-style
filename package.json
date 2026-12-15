@@ -1,0 +1,11 @@
+{
+  "name": "abkingdom-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Surcouche CSS/userscript non officielle pour rendre abkingdom.com lisible sur mobile",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "license": "MIT"
+}

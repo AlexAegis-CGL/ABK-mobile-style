@@ -1,0 +1,249 @@
+/* ==UserStyle==
+@name         ABKingdom Mobile
+@namespace    abkingdom-mobile
+@version      0.1.0
+@description  Surcouche non officielle qui rend abkingdom.com lisible sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
+@license      MIT
+@homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
+@updateURL    https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abkingdom-mobile.user.css
+==/UserStyle== */
+
+@-moz-document domain("abkingdom.com") {
+/*
+ * ABKingdom Mobile — surcouche CSS
+ * Source unique : build.mjs l'injecte dans le userscript et le userstyle.
+ * Tout est limité aux écrans étroits : sur ordinateur, le site reste intact.
+ */
+@media (max-width: 820px) {
+
+  /* ---------- Base ---------- */
+  html, body {
+    min-width: 0 !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  img, video, iframe, embed, object { max-width: 100% !important; height: auto; }
+  table { max-width: 100% !important; }
+  input, select, textarea, button { font-size: 16px !important; max-width: 100%; } /* 16px = pas de zoom auto iOS */
+
+  /* Largeurs fixes posées en style inline par le site */
+  [style*="width: 980px"], [style*="width:980px"],
+  [style*="width: 900px"], [style*="width: 850px"],
+  [style*="width: 775px"], [style*="width: 750px"],
+  [style*="width: 640px"], [style*="width: 600px"],
+  [style*="width: 400px"] {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+  [style*="margin-left: 400px"], [style*="margin-left: 205px"],
+  [style*="margin-left: 120px"], [style*="margin-left: 100px"],
+  [style*="margin-left: 80px"] {
+    margin-left: 0 !important;
+  }
+
+  /* Conteneurs principaux */
+  #topcontainerbox, .topcontainerbox,
+  #bodycontainer, .bodycontainer,
+  .centercontainer, .fullwidth,
+  .maincontent, .maincontentlarge,
+  .partbox, .content_box1, .formbox {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* ---------- Barrière d'âge ---------- */
+  #warningcontainer {
+    position: fixed !important;
+    inset: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    padding: 12px !important;
+  }
+  #warningcontainer > div {
+    margin: 12px 0 !important;
+    width: auto !important;
+    padding: 16px !important;
+  }
+  #warningcontainer [style*="float: left"] {
+    float: none !important;
+    margin: 0 auto 12px !important;
+    text-align: center;
+  }
+  #warningcontainer img[alt^="Age"] { width: 120px !important; }
+  #warningcontainer [style*="text-align: justify"] { text-align: left !important; }
+  #warningcontainer [style*="padding-top: 50px"] { padding-top: 0 !important; }
+  #warningcontainer a.button-enter,
+  #warningcontainer a.button-exit {
+    display: block !important;
+    margin: 10px 0 !important;
+    padding: 12px !important;
+    font-size: 18px !important;
+  }
+
+  /* ---------- En-tête ---------- */
+  #topcontainer { height: auto !important; }
+  #topcontainerbox {
+    display: flex !important;
+    flex-direction: column-reverse;
+    padding: 8px 10px !important;
+    height: auto !important;
+  }
+  #topcontainerbox > div[style*="padding-top"] {
+    padding-top: 0 !important;
+    display: flex; align-items: center; gap: 10px;
+  }
+  #topcontainerbox img[src*="logo1"] { height: 48px !important; width: auto !important; float: none !important; }
+  #topcontainerbox p { margin: 0 !important; font-size: 13px !important; }
+  #usercontainer {
+    float: none !important;
+    width: 100% !important;
+    text-align: left !important;
+    padding-top: 0 !important;
+    height: auto !important;
+  }
+  #usercontainer .userlinks {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  }
+  #searchcontainer { float: none !important; margin: 0 !important; flex: 1 1 100%; }
+  #searchcontainer input[type="text"] { width: 100% !important; padding: 6px 8px; }
+  #usercontainer .vertsep { display: none; }
+  #usercontainer .userlinks a { padding: 4px 0; }
+  #banner1 { display: none !important; } /* bannière 468x60 inutilisable sur mobile */
+
+  /* Menu : bande défilante horizontale */
+  #menucontainer { height: auto !important; background-size: auto 100% !important; }
+  #menucontainerbox {
+    width: 100% !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #menucontainerbox::-webkit-scrollbar { display: none; }
+  #menucontainerbox > ul {
+    display: flex !important;
+    flex-wrap: nowrap;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    white-space: nowrap;
+  }
+  #menucontainer ul li { float: none !important; flex: 0 0 auto; }
+  #menucontainer ul li a { display: block; padding: 10px 12px !important; height: auto !important; }
+
+  /* Onglets de section (Tous les produits / Meilleurs…) */
+  #tabcontainercontent {
+    display: flex !important;
+    overflow-x: auto;
+    width: 100% !important;
+    scrollbar-width: none;
+  }
+  #tabcontainercontent .tabactive,
+  #tabcontainercontent .tabinactive {
+    float: none !important;
+    flex: 0 0 auto;
+    width: auto !important;
+    padding-left: 12px !important; padding-right: 12px !important;
+    white-space: nowrap;
+  }
+
+  #navcontainer, .path { width: 100% !important; padding: 6px 10px !important; }
+
+  /* ---------- Corps : contenu d'abord, barre latérale ensuite ---------- */
+  #bodycontainer {
+    display: flex !important;
+    flex-direction: column;
+    padding: 0 8px !important;
+    overflow: visible !important;
+  }
+  #bodycontainer > * { order: 1; max-width: 100%; }
+  #bodycontainer > .tipscontainer { order: 5; }
+  #bodycontainer > div[style*="clear: both"] { display: none; }
+  .tipscontainer, .tipscontainer2 {
+    float: none !important;
+    width: 100% !important;
+    margin-top: 20px;
+  }
+  .advertbox_300x250, .advertbox_468x60 { margin-left: auto; margin-right: auto; max-width: 100%; height: auto !important; }
+  .advertbox_banner_300x250 { height: auto !important; min-height: 0 !important; }
+
+  /* Listes de catégories (images, shopping) */
+  .categlistcontainer {
+    float: none !important;
+    width: 100% !important;
+    margin-bottom: 12px;
+  }
+
+  /* ---------- Actualités (accueil) ---------- */
+  .news_box { width: 100% !important; }
+  .news_backbox2 { width: 100% !important; height: 170px !important; background-size: cover !important; }
+  .news_titlebox2 { width: 100% !important; font-size: 17px !important; padding: 8px 10px !important; }
+
+  /* ---------- Forums ---------- */
+  .forum_forumlistcont1 { display: none !important; } /* en-têtes de colonnes */
+  .forum_forumlistcont2 {
+    display: flex !important;
+    flex-wrap: wrap;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .forum_forumlistcol1 { flex: 0 0 26px; }
+  .forum_forumlistcol2 { flex: 1 1 0; width: auto !important; margin-right: 0 !important; }
+  .forum_forumlistcol3 { display: none !important; } /* « sujets populaires » : trop chargé */
+  .forum_forumlistcol4 {
+    flex: 1 1 100%;
+    width: auto !important;
+    margin-left: 26px;
+    font-size: 13px;
+  }
+  .forum_forumlistcol4 .authorboxsmall { display: none !important; }
+
+  /* ---------- Lecture / commentaires / auteurs ---------- */
+  .authorboxmed { width: 64px !important; margin-left: 10px !important; }
+  .commentbox {
+    float: none !important;
+    width: 100% !important;
+  }
+  .title3 { margin-right: 0 !important; }
+
+  /* ---------- Pagination ---------- */
+  .pagejump { width: 100% !important; }
+  .pagejump ul { display: flex !important; flex-wrap: wrap; gap: 6px; padding: 0 !important; width: auto !important; }
+  .pagejump li { float: none !important; }
+  .pagejump a, .pagejump li.pageboxcurrent { min-width: 44px !important; display: inline-block; }
+
+  /* ---------- Formulaires (connexion, inscription…) ---------- */
+  form.form1, #loginform { width: 100% !important; padding: 0 !important; }
+  .form1 fieldset, .form1 dl, .form1 dd { width: 100% !important; margin-left: 0 !important; }
+  .form1 dt { float: none !important; width: 100% !important; text-align: left !important; }
+  .form1 input[type="text"], .form1 input[type="password"],
+  .form1 input[type="email"], .form1 select, .form1 textarea {
+    width: 100% !important; padding: 8px !important;
+  }
+  #toploginform > div[style*="float: left"] {
+    float: none !important; width: 100% !important; text-align: left !important;
+  }
+  #toploginform input[type="text"], #toploginform input[type="password"] { width: 100% !important; }
+  .title_big1 { width: 100% !important; font-size: 22px !important; }
+
+  /* ---------- Pied de page ---------- */
+  #infocontainer .infocontainertop > div { display: flex; flex-wrap: wrap; height: auto !important; }
+  #infocontainer .infocontainertop > div > div {
+    float: none !important;
+    width: 50% !important;
+    margin: 0 !important;
+  }
+  #infocontainer .infocontainertop > div > div:first-child { width: 100% !important; text-align: center; }
+  #footercontainer { padding: 10px !important; font-size: 12px; }
+}
+
+}
