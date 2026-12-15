@@ -253,6 +253,37 @@
   details.abk-categ[open] > summary img { transform: rotate(180deg); }
   details.abk-categ[open] > summary { border-bottom: 1px solid rgba(0, 0, 0, 0.08); margin-bottom: 4px; }
 
+  /* Entrées : lignes pleine largeur de 44 px, entièrement cliquables.
+     Le retrait des sous-catégories (padding-left inline du site) est conservé. */
+  details.abk-categ { font-size: 15px; }
+  details.abk-categ .categlabel,
+  details.abk-categ .categlabelselected {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  details.abk-categ .categlabel > a,
+  details.abk-categ .categlabelselected > a,
+  details.abk-categ .categactive > a,
+  details.abk-categ .categinactive > a {
+    display: flex; align-items: center;
+    min-height: 44px;
+    padding: 6px 52px 6px 8px;   /* place pour le bouton ▶ à droite */
+    font-size: 15px;
+    line-height: 1.25;
+    -webkit-tap-highlight-color: rgba(241, 199, 116, 0.4);
+  }
+  details.abk-categ .categlabel > a:active,
+  details.abk-categ .categinactive > a:active { background: rgba(241, 199, 116, 0.35); }
+  details.abk-categ .categactive { border-radius: 6px; margin: 2px 0; }
+  /* Catégories principales en gras, pour les distinguer des sous-catégories */
+  details.abk-categ > div > .categlabel > a { font-weight: bold; }
+  /* Bouton ▶ « cette catégorie seule » : zone tactile de 44 × 44 px */
+  details.abk-categ div[style*="float: right"] { float: right !important; position: relative; z-index: 1; }
+  details.abk-categ div[style*="float: right"] > a {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+  }
+  details.abk-categ div[style*="float: right"] img { width: 18px !important; height: 18px !important; }
+
   /* ---------- Galerie d'images ---------- */
   /* Le site range les vignettes en 5 colonnes de 150 px dans un bloc de 760 px
      décalé de 220 px. src/mobile.js les redistribue en .abk-gal-col. */
