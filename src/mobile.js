@@ -58,11 +58,16 @@ function applyMobileLayout() {
   }
 }
 
-// Ombre de défilement des sous-onglets : la retire quand on est au bout
-// (ou quand tout tient à l'écran).
-function watchTabScroll() {
-  const box = document.getElementById('tabcontainer');
-  const strip = document.getElementById('tabcontainercontent');
+// Ombre de défilement : la retire quand on est au bout (ou quand tout tient
+// à l'écran). [conteneur qui porte l'ombre, bande qui défile]
+const SCROLL_STRIPS = [
+  ['menucontainer', 'menucontainerbox'],     // menu principal
+  ['tabcontainer', 'tabcontainercontent'],   // sous-onglets (Images, Lecture, Shopping…)
+];
+
+function watchScroll([boxId, stripId]) {
+  const box = document.getElementById(boxId);
+  const strip = document.getElementById(stripId);
   if (!box || !strip || strip.dataset.abkWatched) return;
   strip.dataset.abkWatched = '1';
   const refresh = () => {
@@ -77,7 +82,7 @@ function watchTabScroll() {
 function update() {
   if (MOBILE.matches) applyMobileLayout();
   else restoreAll();
-  watchTabScroll();
+  SCROLL_STRIPS.forEach(watchScroll);
 }
 
 if (document.readyState === 'loading') {

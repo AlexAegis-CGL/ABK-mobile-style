@@ -179,20 +179,23 @@
     font-size: 14px !important;
   }
 
-  /* Ombre à droite : indique que la barre d'onglets défile.
+  /* Ombre à droite : indique qu'une barre (menu principal, sous-onglets) défile.
      Masquée par le userscript quand on est au bout ou s'il n'y a rien à faire défiler. */
-  #tabcontainer { position: relative; }
-  #tabcontainer::after {
+  #menucontainer, #tabcontainer { position: relative !important; }
+  #menucontainer::after, #tabcontainer::after {
     content: "";
     position: absolute;
-    top: 0; right: 0;
-    bottom: 25px;                   /* = hauteur + marge de #tabcontainerbottom */
+    top: 0; right: 0; bottom: 0;
     width: 26px;
     pointer-events: none;
     background: linear-gradient(to left, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0));
-    border-top-right-radius: 8px;
     transition: opacity 0.2s;
   }
+  #tabcontainer::after {
+    bottom: 25px;                   /* = hauteur + marge de #tabcontainerbottom */
+    border-top-right-radius: 8px;
+  }
+  #menucontainer.abk-scroll-end::after,
   #tabcontainer.abk-scroll-end::after { opacity: 0; }
 
   /* Fil d'Ariane : compact (le site met 20 px au-dessus et 25 px en dessous) */
