@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.8.4
+@version      0.8.5
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -725,19 +725,51 @@
   .abk-review > div:last-child { font-size: 15px; line-height: 1.5; }
 
   /* ---------- Messagerie : conversation ---------- */
-  .abk-msg {
+  /* Sélecteurs :has() en plus des classes posées par le script : la mise en
+     page tient aussi avec le seul style Stylus. Structure d'un message :
+     [date flottante à droite, .authorboxsmall, texte avec margin-left 100px] */
+  .abk-msg,
+  #bodycontainer div:has(> .authorboxsmall + div[style*="margin-left: 100px"]) {
     display: grid !important;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas: "author date" "text text";
     column-gap: 12px; align-items: center;
     padding-bottom: 12px;
   }
-  .abk-msg > .authorboxsmall { grid-area: author; float: none !important; margin: 0 !important; }
-  .abk-msg-date { grid-area: date; float: none !important; }
-  .abk-msg-text {
-    grid-area: text; margin: 10px 0 0 !important;
+  .abk-msg > .authorboxsmall,
+  #bodycontainer div:has(> .authorboxsmall + div[style*="margin-left: 100px"]) > .authorboxsmall {
+    grid-area: author; float: none !important; margin: 0 !important;
+  }
+  .abk-msg-date,
+  #bodycontainer div:has(> .authorboxsmall + div[style*="margin-left: 100px"]) > div[style*="float: right"] {
+    grid-area: date; float: none !important;
+  }
+  .abk-msg-text,
+  #bodycontainer .authorboxsmall + div[style*="margin-left: 100px"] {
+    grid-area: text; width: auto !important; margin: 10px 0 0 !important;
     font-size: 15px; line-height: 1.5; text-align: left !important;
     overflow-wrap: anywhere;
+  }
+
+  /* Bloc de réponse : sans le profil, pleine largeur ; statut en ligne,
+     puis le champ, puis le bouton Envoyer (style du bouton Rechercher) */
+  #bodycontainer div:has(> .formboxlite #sendmessage) > .authorboxsmall { display: none !important; }
+  .formboxlite:has(#sendmessage) {
+    display: flex; flex-direction: column;
+    margin: 0 0 20px !important; width: auto !important;
+  }
+  #messageslistonline, #messageslistoffline {
+    order: 0; float: none !important; align-self: flex-start;
+    margin: 0 0 8px !important; padding: 6px 10px !important;
+    font-size: 14px;
+  }
+  #sendmessage { order: 1; width: auto !important; }
+  #sendmessage fieldset { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  #sendmessage legend { display: none; }
+  #sendmessage dl, #sendmessage dd { margin: 0 !important; padding: 0 !important; }
+  #sendmessage textarea {
+    width: 100% !important; min-height: 120px; box-sizing: border-box;
+    font-size: 16px !important; /* pas de zoom automatique sur iOS */
   }
 
   /* ---------- Pagination ---------- */
@@ -862,7 +894,8 @@
   label.abk-chip:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(241, 199, 116, 0.6); }
 
   /* Bouton Rechercher */
-  .abk-form input[type="submit"], .abk-form button[type="submit"] {
+  .abk-form input[type="submit"], .abk-form button[type="submit"],
+  .abk-form fieldset.submit input[type="button"] {
     display: block;
     width: 100%;
     min-height: 46px;
