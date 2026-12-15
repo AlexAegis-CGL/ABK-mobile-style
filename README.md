@@ -6,29 +6,6 @@ tout se passe dans votre navigateur, via un *userscript* ou un *userstyle*.
 > Projet indépendant, sans lien avec le site ni ses propriétaires. La surcouche ne fait que
 > remettre en forme l'affichage : elle ne contourne et ne modifie aucune fonctionnalité.
 
-## Pourquoi un userscript plutôt qu'un simple CSS ?
-
-Le site ne déclare pas de `<meta name="viewport">`. Sans cette balise, un téléphone affiche
-la page comme un écran de 980 px puis la dézoome : aucun CSS ne peut corriger ça seul.
-Le userscript ajoute la balise **et** injecte la feuille de style.
-Le userstyle (CSS seul) reste utile sur ordinateur en fenêtre étroite ou avec les navigateurs
-qui forcent la largeur de l'appareil.
-
-## Ce que fait la surcouche (écrans ≤ 820 px uniquement)
-
-- Page d'avertissement d'entrée sur une colonne, gros boutons.
-- En-tête compact : logo, nombre de connectés et **Déconnexion** sur la même ligne ;
-  liens du compte (pseudo, Activités, Messages…) agrandis et espacés ; drapeaux sur une ligne à part ;
-  bannière 468×60 masquée.
-- Barre de recherche déplacée en haut du pied de page.
-- Menu principal et onglets de section en **bande défilante horizontale**.
-- Mise en page sur une colonne : le contenu d'abord, la barre latérale (connexion, pub, traduction…) ensuite.
-- Actualités, catégories, commentaires, pagination, formulaires (connexion/inscription) et pied de page adaptés.
-- Liste des forums simplifiée (colonne « sujets populaires » masquée).
-- Champs de saisie en 16 px pour éviter le zoom automatique d'iOS.
-
-Sur ordinateur (> 820 px), rien ne change.
-
 ## Installation
 
 Liens d'installation directs (à ouvrir avec le gestionnaire déjà installé) :
