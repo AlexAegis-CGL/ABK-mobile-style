@@ -9,8 +9,8 @@ tout se passe dans votre navigateur, via un *userscript* ou un *userstyle*.
 ## Installation
 
 Liens d'installation directs (à ouvrir avec le gestionnaire déjà installé) :
-- Userscript : <https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abk-mobile.user.js>
-- Userstyle : <https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abk-mobile.user.css>
+- Userscript : <https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abk-mobile.user.js?v=0.6.4>
+- Userstyle : <https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist/abk-mobile.user.css?v=0.6.4>
 
 Les mises à jour arrivent automatiquement quand la `version` augmente.
 

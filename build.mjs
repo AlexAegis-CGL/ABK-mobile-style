@@ -87,4 +87,10 @@ ${css}
 
 writeFileSync('dist/abk-mobile.user.js', userscript);
 writeFileSync('dist/abk-mobile.user.css', userstyle);
+// Liens d'installation du README : « ?v=<version> » contourne le cache de
+// quelques minutes de GitHub juste après une publication.
+const readme = readFileSync('README.md', 'utf8');
+const readmeOut = readme.replace(/(\/dist\/abk-mobile\.user\.(?:js|css))(\?v=[\w.-]+)?/g, `$1?v=${version}`);
+if (readmeOut !== readme) writeFileSync('README.md', readmeOut);
+
 console.log(`Build ${version} OK -> dist/`);
