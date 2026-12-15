@@ -140,9 +140,17 @@ function collapseCategories() {
 
 // Formulaires de filtres toujours affichés (Annonces, Shopping, Sites web) :
 // repliés dans un menu « Rechercher », comme sur Images.
+// Aussi : formulaires de recherche (GET) dans une .formbox sans bouton de
+// bascule du site (Boutiques). Ceux qui ont #togglesearchform sont déjà
+// repliés par le site ; les formulaires d'envoi (POST) ne sont pas touchés.
 function collapseFilters() {
-  document.querySelectorAll('.categlistcontainer form.abk-form').forEach((form) => {
+  document.querySelectorAll('.categlistcontainer form.abk-form, #bodycontainer .formbox form.abk-form').forEach((form) => {
     if (form.dataset.abkFold || form.closest('details')) return;
+    const box = form.closest('.formbox');
+    if (box && !form.closest('.categlistcontainer')) {
+      if (box.querySelector('#togglesearchform')) return;
+      if ((form.getAttribute('method') || 'get').toLowerCase() !== 'get') return;
+    }
     form.dataset.abkFold = '1';
     const details = makeFold('abk-filters', 'Rechercher', form, ICON_SEARCH);
     moveTo(form, details);
