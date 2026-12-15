@@ -158,7 +158,9 @@ function restoreAll() {
     if (el.dataset) delete el.dataset.abkMoved;
   }
   document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar, .abk-product-specs, .abk-spec').forEach((w) => w.remove());
-    document.querySelectorAll('.abk-product, .abk-product-stats').forEach((e) => e.classList.remove('abk-product', 'abk-product-stats'));
+    document.querySelectorAll('[data-abk-shop]').forEach((e) => delete e.dataset.abkShop);
+  document.querySelectorAll('.abk-best, .abk-shop, .abk-shop-title, .abk-shop-stats, .abk-shop-flag, .abk-shop-address').forEach((e) => e.classList.remove('abk-best', 'abk-shop', 'abk-shop-title', 'abk-shop-stats', 'abk-shop-flag', 'abk-shop-address'));
+  document.querySelectorAll('.abk-product, .abk-product-stats').forEach((e) => e.classList.remove('abk-product', 'abk-product-stats'));
   document.querySelectorAll('[data-abk-product]').forEach((e) => delete e.dataset.abkProduct);
   document.querySelectorAll('.abk-classified-row').forEach((r) => r.remove());
   document.querySelectorAll('[data-abk-classified]').forEach((e) => delete e.dataset.abkClassified);
@@ -456,6 +458,50 @@ function layoutProductItem() {
   moveTo(stats, box, specs.nextSibling);
 }
 
+// Shopping, Meilleurs produits : cartes de 180 px pleine largeur.
+function markBestProducts() {
+  document.querySelectorAll('#bodycontainer .title3 > a[href*="/product/item/"]').forEach((a) => {
+    const card = a.parentElement.parentElement;
+    if (card && /width:\s*180px/.test(card.getAttribute('style') || '')) card.classList.add('abk-best');
+  });
+}
+
+// Shopping, Boutiques : titre (une ligne), pictos et notation, puis adresse.
+// Une fiche = un bloc qui contient un lien de boutique et, en enfant direct,
+// le bloc de pictos flottant à droite (certaines fiches n'ont ni nom ni
+// commentaires).
+function layoutShops() {
+  if (!/^\/product\/shoplist/.test(location.pathname)) return;
+  const shops = new Set();
+  document.querySelectorAll('#bodycontainer a[href^="/product/shop/?id="]').forEach((a) => {
+    const shop = [...document.querySelectorAll('#bodycontainer .partbox > div')].find((d) => d.contains(a));
+    if (shop) shops.add(shop);
+  });
+  shops.forEach((shop) => {
+    if (shop.dataset.abkShop) return;
+    const isStats = (c) => /float:\s*right;\s*text-align:\s*right/.test(c.getAttribute('style') || '');
+    const stats = [...shop.children].find(isStats);
+    if (!stats) return;
+    shop.dataset.abkShop = '1';
+    shop.classList.add('abk-shop');
+    stats.classList.add('abk-shop-stats');
+    const title = shop.querySelector(':scope > .title3');
+    if (title) {
+      title.classList.add('abk-shop-title');
+      moveTo(title, shop, shop.firstChild);
+      moveTo(stats, shop, title.nextSibling);
+    } else {
+      moveTo(stats, shop, shop.firstChild);
+    }
+    // drapeau « boutique dédiée » (bloc flottant à droite avec une image seule)
+    const flag = [...shop.children].find((c) => c !== stats && /float:\s*right/.test(c.getAttribute('style') || '')
+      && c.querySelector('img') && !c.textContent.trim());
+    if (flag) { flag.classList.add('abk-shop-flag'); moveTo(flag, stats); }
+    const address = shop.querySelector(':scope > .title4');
+    if (address) { address.classList.add('abk-shop-address'); moveTo(address, shop, stats.nextSibling); }
+  });
+}
+
 function modernizeForms() {
   document.querySelectorAll('#bodycontainer form').forEach((form) => {
     if (form.querySelector('input[type="password"]')) return; // connexion : on n'y touche pas
@@ -487,6 +533,8 @@ function update() {
     safe('annonces', layoutClassifieds);
     safe('produits', markProducts);
     safe('fiche produit', layoutProductItem);
+    safe('meilleurs produits', markBestProducts);
+    safe('boutiques', layoutShops);
     safe('filtres', collapseFilters); // après modernizeForms (cible form.abk-form)
   } else {
     safe('restauration', restoreAll);
