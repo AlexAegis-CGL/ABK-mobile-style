@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.5.1
+@version      0.6.0
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -248,7 +248,8 @@
   }
 
   /* ---------- Listes de catégories repliables (créées par src/mobile.js) ---------- */
-  details.abk-categ > summary {
+  details.abk-categ > summary,
+  details.abk-filters > summary {
     display: flex; align-items: center; gap: 6px;
     min-height: 40px;
     padding: 8px 6px;
@@ -259,10 +260,19 @@
     color: rgb(66, 127, 237);
     -webkit-tap-highlight-color: transparent;
   }
-  details.abk-categ > summary::-webkit-details-marker { display: none; }
-  details.abk-categ > summary img { transition: transform 0.2s; }
-  details.abk-categ[open] > summary img { transform: rotate(180deg); }
-  details.abk-categ[open] > summary { border-bottom: 1px solid rgba(0, 0, 0, 0.08); margin-bottom: 4px; }
+  details.abk-categ > summary::-webkit-details-marker,
+  details.abk-filters > summary::-webkit-details-marker { display: none; }
+  .abk-fold-arrow { transition: transform 0.2s; }
+  details[open] > summary > .abk-fold-arrow { transform: rotate(180deg); }
+  details.abk-categ[open] > summary,
+  details.abk-filters[open] > summary { border-bottom: 1px solid rgba(0, 0, 0, 0.08); margin-bottom: 4px; }
+  /* Séparateur du site entre la liste et le formulaire : inutile une fois replié */
+  .categlistcontainer .sep1 { display: none; }
+
+  /* Shopping : catégories, sous-catégories et marques en lignes cliquables */
+  details.abk-categ div > a { display: flex; align-items: center; min-height: 40px; padding: 4px 8px; font-size: 15px; }
+  details.abk-categ div > a + br { display: none; }
+  details.abk-categ b { display: block; padding: 10px 8px 2px; font-size: 14px; }
 
   /* Entrées : lignes pleine largeur de 44 px, entièrement cliquables.
      Le retrait des sous-catégories (padding-left inline du site) est conservé. */

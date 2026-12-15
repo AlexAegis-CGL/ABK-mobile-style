@@ -60,31 +60,76 @@ function rebuildGallery() {
 // déployable dont le titre est la catégorie sélectionnée. Seules les entrées
 // de catégorie sont repliées : un formulaire de recherche voisin reste visible.
 
-const CATEG_ICON = 'https://abkingdom.com/images/main/icons/control_down_blue.png';
+const ICON_DOWN = 'https://abkingdom.com/images/main/icons/control_down_blue.png';
+const ICON_SEARCH = 'https://abkingdom.com/images/main/icons/magnifier.png';
+
+// Crée <details class=cls><summary>[icône] titre ▼</summary></details> avant `before`
+function makeFold(cls, title, before, leadIcon) {
+  const details = document.createElement('details');
+  details.className = cls;
+  const summary = document.createElement('summary');
+  if (leadIcon) {
+    const lead = document.createElement('img');
+    lead.src = leadIcon;
+    lead.alt = '';
+    lead.className = 'abk-fold-lead';
+    summary.appendChild(lead);
+  }
+  const label = document.createElement('span');
+  label.textContent = title;
+  const icon = document.createElement('img');
+  icon.src = ICON_DOWN;
+  icon.alt = '';
+  icon.className = 'abk-fold-arrow';
+  summary.append(label, icon);
+  details.appendChild(summary);
+  before.parentNode.insertBefore(details, before);
+  return details;
+}
+
+// Nom de la sélection courante : catégorie, puis marque éventuelle (Shopping)
+function selectionName(host) {
+  const names = [...host.querySelectorAll('.categlabelselected a, .categactive > a')]
+    .map(textOf)
+    .filter((t, i, all) => t && all.indexOf(t) === i);
+  if (!names.length) return 'Catégories';
+  const [first, ...rest] = names;
+  const extra = rest.filter((t) => !/^tou(s|tes)\b/i.test(t)); // ignore « Toutes les marques »
+  return [first, ...extra].join(' · ');
+}
 
 function collapseCategories() {
   document.querySelectorAll('.categlistcontainer').forEach((list) => {
     if (list.dataset.abkCateg) return;
+
+    // Images : les entrées sont directement dans la liste
     const entries = [...list.children].filter((c) => c.matches('.categactive, .categinactive'));
-    if (entries.length < 4) return; // liste courte : rien à replier
-    list.dataset.abkCateg = '1';
+    if (entries.length >= 4) {
+      list.dataset.abkCateg = '1';
+      const details = makeFold('abk-categ', selectionName(list), entries[0]);
+      entries.forEach((e) => moveTo(e, details));
+      return;
+    }
 
-    const active = list.querySelector('.categactive');
-    const activeLink = active && (active.querySelector('.categlabelselected a') || active.querySelector(':scope > a') || active.querySelector('a'));
-    const name = activeLink ? textOf(activeLink) : 'Catégories';
+    // Shopping : un bloc (sans formulaire) qui contient catégories et marques
+    const block = [...list.children].find((c) => c.tagName === 'DIV' && !c.querySelector('form')
+      && c.querySelectorAll('a').length >= 4);
+    if (block) {
+      list.dataset.abkCateg = '1';
+      const details = makeFold('abk-categ', selectionName(block), block);
+      moveTo(block, details);
+    }
+  });
+}
 
-    const details = document.createElement('details');
-    details.className = 'abk-categ';
-    const summary = document.createElement('summary');
-    const label = document.createElement('span');
-    label.textContent = name;
-    const icon = document.createElement('img');
-    icon.src = CATEG_ICON;
-    icon.alt = '';
-    summary.append(label, icon);
-    details.appendChild(summary);
-    list.insertBefore(details, entries[0]);
-    entries.forEach((e) => moveTo(e, details));
+// Formulaires de filtres toujours affichés (Annonces, Shopping, Sites web) :
+// repliés dans un menu « Rechercher », comme sur Images.
+function collapseFilters() {
+  document.querySelectorAll('.categlistcontainer form.abk-form').forEach((form) => {
+    if (form.dataset.abkFold || form.closest('details')) return;
+    form.dataset.abkFold = '1';
+    const details = makeFold('abk-filters', 'Rechercher', form, ICON_SEARCH);
+    moveTo(form, details);
   });
 }
 
@@ -95,7 +140,8 @@ function restoreAll() {
     marker.remove();
     delete el.dataset.abkMoved;
   }
-  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ').forEach((w) => w.remove());
+  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters').forEach((w) => w.remove());
+  document.querySelectorAll('[data-abk-fold]').forEach((f) => delete f.dataset.abkFold);
   document.querySelectorAll('[data-abk-gallery]').forEach((b) => delete b.dataset.abkGallery);
   document.querySelectorAll('[data-abk-categ]').forEach((b) => delete b.dataset.abkCateg);
 }
@@ -279,6 +325,7 @@ function update() {
     safe('formulaires', modernizeForms); // une seule fois par élément (marqueurs data-abk-*)
     safe('galerie', rebuildGallery);
     safe('catégories', collapseCategories);
+    safe('filtres', collapseFilters); // après modernizeForms (cible form.abk-form)
   } else {
     safe('restauration', restoreAll);
   }
