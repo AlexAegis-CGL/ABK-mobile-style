@@ -403,36 +403,46 @@
   .forum_topiclistcol5 { margin-left: 8px !important; }
 
   /* ---------- Forums : sujet ---------- */
+  /* date, profil, message pleine largeur, puis actions (Répondre, Signaler, pouce) */
   .forum_messagelist { margin: 10px 0 0 !important; }
   .forum_msg_content {
     display: grid !important;
-    grid-template-columns: auto 1fr;
-    grid-template-areas: "date date" "user opt" "text text";
-    align-items: center;
-    column-gap: 10px;
+    grid-template-columns: 1fr;
+    grid-template-areas: "date" "user" "text" "opt";
   }
-  .forum_msg_date { grid-area: date; margin: 0 0 8px !important; }
+  /* le site fixe une hauteur de quelques px : l'étiquette grise débordait sur le profil */
+  .forum_msg_date { grid-area: date; height: auto !important; margin: 0 0 10px !important; }
+  .forum_msg_date > span { display: inline-block; }
   .forum_msg_user {
     grid-area: user;
     float: none !important; width: auto !important; margin: 0 !important;
     display: flex; align-items: center; gap: 8px;
   }
   .forum_msg_user .authorboxmed { float: none !important; margin: 0 !important; }
-  .forum_msg_opt {
-    grid-area: opt;
-    float: none !important; width: auto !important; margin: 0 !important;
-  }
-  .forum_msg_opt ul {
-    display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center;
-    gap: 6px 12px; padding: 0 !important; margin: 0 !important;
-  }
-  .forum_msg_opt li { margin: 0 !important; width: auto !important; }
   .forum_msg_text {
     grid-area: text;
-    width: auto !important; margin: 10px 0 12px !important;
+    width: auto !important; margin: 12px 0 10px !important;
     font-size: 15px !important; line-height: 1.5;
+    text-align: left !important;
     overflow-wrap: anywhere;
   }
+  .forum_msg_text * { text-align: left !important; }
+  .forum_msg_opt {
+    grid-area: opt;
+    float: none !important; width: auto !important; margin: 0 0 6px !important;
+  }
+  .forum_msg_opt ul {
+    display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center;
+    gap: 6px 14px; padding: 0 !important; margin: 0 !important;
+  }
+  .forum_msg_opt li { margin: 0 !important; width: auto !important; }
+  /* zones tactiles plus hautes */
+  .forum_msg_opt li {
+    display: inline-flex !important; align-items: center; gap: 4px;
+    min-height: 40px;
+  }
+  .forum_msg_opt li > a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 2px; }
+  .forum_msg_opt .forum_msg_opt_up a { display: inline-block; width: 32px !important; height: 32px !important; background-position: center !important; }
 
   /* ---------- Lecture / commentaires / auteurs ---------- */
   .authorboxmed { width: 64px !important; margin-left: 10px !important; }
