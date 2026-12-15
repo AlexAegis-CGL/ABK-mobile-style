@@ -141,7 +141,9 @@ function restoreAll() {
     delete el.dataset.abkMoved;
   }
   document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar').forEach((w) => w.remove());
-    document.querySelectorAll('[data-abk-fold]').forEach((f) => delete f.dataset.abkFold);
+    document.querySelectorAll('[data-abk-event]').forEach((e) => delete e.dataset.abkEvent);
+  document.querySelectorAll('.abk-event, .abk-event-title, .abk-event-stats').forEach((e) => e.classList.remove('abk-event', 'abk-event-title', 'abk-event-stats'));
+  document.querySelectorAll('[data-abk-fold]').forEach((f) => delete f.dataset.abkFold);
   document.querySelectorAll('[data-abk-gallery]').forEach((b) => delete b.dataset.abkGallery);
   document.querySelectorAll('[data-abk-categ]').forEach((b) => delete b.dataset.abkCateg);
 }
@@ -334,6 +336,25 @@ function markSortBars() {
   });
 }
 
+// Évènements : titre en tête d'annonce sur une ligne, pictos
+// (participants, commentaires, « il y a X jours ») déplacés en bas.
+function layoutEvents() {
+  document.querySelectorAll('#bodycontainer .title3 > a[href*="/event/info/"]').forEach((link) => {
+    const title = link.parentElement;
+    const item = title.parentElement;
+    if (!item || item.dataset.abkEvent) return;
+    item.dataset.abkEvent = '1';
+    item.classList.add('abk-event');
+    title.classList.add('abk-event-title');
+    moveTo(title, item, item.firstChild);
+    const stats = [...item.children].find((c) => c !== title && c.querySelector('a[href*="#comments"]'));
+    if (stats) {
+      stats.classList.add('abk-event-stats');
+      moveTo(stats, item);
+    }
+  });
+}
+
 function modernizeForms() {
   document.querySelectorAll('#bodycontainer form').forEach((form) => {
     if (form.querySelector('input[type="password"]')) return; // connexion : on n'y touche pas
@@ -361,6 +382,7 @@ function update() {
     safe('galerie', rebuildGallery);
     safe('catégories', collapseCategories);
     safe('tri', markSortBars);
+    safe('évènements', layoutEvents);
     safe('filtres', collapseFilters); // après modernizeForms (cible form.abk-form)
   } else {
     safe('restauration', restoreAll);
