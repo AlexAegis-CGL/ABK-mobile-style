@@ -321,24 +321,118 @@
   .news_backbox2 { width: 100% !important; height: 170px !important; background-size: cover !important; }
   .news_titlebox2 { width: 100% !important; font-size: 17px !important; padding: 8px 10px !important; }
 
-  /* ---------- Forums ---------- */
+  /* ---------- Forums : accueil ---------- */
   .forum_forumlistcont1 { display: none !important; } /* en-têtes de colonnes */
   .forum_forumlistcont2 {
     display: flex !important;
     flex-wrap: wrap;
     width: 100% !important;
     height: auto !important;
+    padding: 10px 0 !important;
   }
   .forum_forumlistcol1 { flex: 0 0 26px; }
   .forum_forumlistcol2 { flex: 1 1 0; width: auto !important; margin-right: 0 !important; }
-  .forum_forumlistcol3 { display: none !important; } /* « sujets populaires » : trop chargé */
+  .forum_forumlisttopictitle { font-size: 18px !important; line-height: 1.3; }
+  .forum_forumlisttopicdesc { font-size: 15px !important; }
+  /* Dernier message : bloc profil conservé, lien agrandi */
   .forum_forumlistcol4 {
     flex: 1 1 100%;
     width: auto !important;
-    margin-left: 26px;
-    font-size: 13px;
+    margin: 6px 0 0 26px;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow: hidden;
   }
-  .forum_forumlistcol4 .authorboxsmall { display: none !important; }
+  .forum_forumlisttopiclastmsg { font-size: 14px !important; }
+  .forum_forumlisttopiclastmsg > a { font-size: 15px; }
+  /* Sujets populaires, sous le dernier message */
+  .forum_forumlistcol3 {
+    display: block !important;
+    flex: 1 1 100%;
+    width: auto !important; min-height: 0 !important;
+    float: none !important;
+    margin: 8px 0 0 26px !important;
+    font-size: 14px;
+  }
+  .forum_forumlistcol3::before {
+    content: "Sujets populaires";
+    display: block; margin-bottom: 2px;
+    font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .forum_forumlisttopicpopular > div {
+    display: flex; align-items: center; gap: 8px;
+    min-height: 34px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .forum_forumlisttopicpopular > div > a { order: 1; flex: 1 1 auto; min-width: 0; }
+  .forum_forumlisttopicpopular > div > div[style*="float: right"] {
+    order: 2; float: none !important; flex: 0 0 auto; white-space: nowrap; color: #999;
+  }
+
+  /* ---------- Forums : sujets d'une rubrique ---------- */
+  .forum_topiclistcont1 { display: none !important; } /* en-têtes de colonnes */
+  .forum_topiclistcont2, .forum_topiclistcont3, .forum_topiclistcont4, .forum_topiclistcont5 {
+    display: flex !important; flex-wrap: wrap; align-items: stretch;
+    padding: 8px 6px 8px 0 !important;
+  }
+  /* cartouche de couleur à gauche du titre */
+  .forum_topiclistcol1 {
+    float: none !important; flex: 0 0 8px; width: 8px !important;
+    margin: 0 10px 0 0 !important;
+  }
+  .forum_topiclistcol1 > div { height: 100%; min-height: 24px !important; background-size: 8px auto; }
+  .forum_topiclistcont2 .forum_topiclistcol2, .forum_topiclistcont3 .forum_topiclistcol2,
+  .forum_topiclistcont4 .forum_topiclistcol2, .forum_topiclistcont5 .forum_topiclistcol2 {
+    float: none !important; width: auto !important; min-width: 0;
+    flex: 1 1 calc(100% - 18px); /* toute la 1re ligne : auteur et dernier message passent dessous */
+  }
+  .forum_topic_listtopic_title {
+    font-size: 17px !important; line-height: 1.3 !important;
+    overflow-wrap: anywhere;
+  }
+  .forum_topic_listtopic_title > a { white-space: normal; }
+  .forum_topic_listtopic_msg { padding-right: 0 !important; }
+  .forum_topic_listtopic_msgcontent { font-size: 13.5px !important; line-height: 1.45 !important; }
+  /* auteur et dernier message côte à côte, sous le titre */
+  .forum_topiclistcol4, .forum_topiclistcol5 {
+    float: none !important; width: auto !important;
+    flex: 1 1 40%;
+    margin: 6px 0 0 18px !important;
+    font-size: 13px !important;
+  }
+  .forum_topiclistcol5 { margin-left: 8px !important; }
+
+  /* ---------- Forums : sujet ---------- */
+  .forum_messagelist { margin: 10px 0 0 !important; }
+  .forum_msg_content {
+    display: grid !important;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "date date" "user opt" "text text";
+    align-items: center;
+    column-gap: 10px;
+  }
+  .forum_msg_date { grid-area: date; margin: 0 0 8px !important; }
+  .forum_msg_user {
+    grid-area: user;
+    float: none !important; width: auto !important; margin: 0 !important;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .forum_msg_user .authorboxmed { float: none !important; margin: 0 !important; }
+  .forum_msg_opt {
+    grid-area: opt;
+    float: none !important; width: auto !important; margin: 0 !important;
+  }
+  .forum_msg_opt ul {
+    display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center;
+    gap: 6px 12px; padding: 0 !important; margin: 0 !important;
+  }
+  .forum_msg_opt li { margin: 0 !important; width: auto !important; }
+  .forum_msg_text {
+    grid-area: text;
+    width: auto !important; margin: 10px 0 12px !important;
+    font-size: 15px !important; line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
 
   /* ---------- Lecture / commentaires / auteurs ---------- */
   .authorboxmed { width: 64px !important; margin-left: 10px !important; }
