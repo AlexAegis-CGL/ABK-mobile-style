@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ABK Mobile
 // @namespace    abk-mobile
-// @version      0.8.7
+// @version      1.0.0
 // @description  Surcouche non officielle pour une lecture confortable sur téléphone.
 // @match        https://abkingdom.com/*
 // @match        https://www.abkingdom.com/*
