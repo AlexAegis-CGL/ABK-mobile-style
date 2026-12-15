@@ -156,18 +156,44 @@
   /* Onglets de section (Tous les produits / Meilleurs…) */
   #tabcontainercontent {
     display: flex !important;
+    height: auto !important;
     overflow-x: auto;
     width: 100% !important;
     scrollbar-width: none;
   }
+  #tabcontainercontent::-webkit-scrollbar { display: none; }
   #tabcontainercontent .tabactive,
   #tabcontainercontent .tabinactive {
     float: none !important;
     flex: 0 0 auto;
     width: auto !important;
-    padding-left: 12px !important; padding-right: 12px !important;
+    margin: 0 2px 0 0 !important;   /* écart minimal entre onglets */
+    padding: 0 !important;          /* le padding passe sur le lien… */
+    height: auto !important;        /* le site fixe 25 px */
     white-space: nowrap;
   }
+  #tabcontainercontent .tabactive a,
+  #tabcontainercontent .tabinactive a {
+    display: block;                 /* …pour que tout l'onglet soit cliquable */
+    padding: 9px 13px 7px;
+    font-size: 14px !important;
+  }
+
+  /* Ombre à droite : indique que la barre d'onglets défile.
+     Masquée par le userscript quand on est au bout ou s'il n'y a rien à faire défiler. */
+  #tabcontainer { position: relative; }
+  #tabcontainer::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    bottom: 25px;                   /* = hauteur + marge de #tabcontainerbottom */
+    width: 26px;
+    pointer-events: none;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0));
+    border-top-right-radius: 8px;
+    transition: opacity 0.2s;
+  }
+  #tabcontainer.abk-scroll-end::after { opacity: 0; }
 
   /* Fil d'Ariane : compact (le site met 20 px au-dessus et 25 px en dessous) */
   #navcontainer { width: 100% !important; margin: 6px 0 0 !important; padding: 0 !important; }

@@ -58,9 +58,26 @@ function applyMobileLayout() {
   }
 }
 
+// Ombre de défilement des sous-onglets : la retire quand on est au bout
+// (ou quand tout tient à l'écran).
+function watchTabScroll() {
+  const box = document.getElementById('tabcontainer');
+  const strip = document.getElementById('tabcontainercontent');
+  if (!box || !strip || strip.dataset.abkWatched) return;
+  strip.dataset.abkWatched = '1';
+  const refresh = () => {
+    const atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+    box.classList.toggle('abk-scroll-end', atEnd);
+  };
+  strip.addEventListener('scroll', refresh, { passive: true });
+  window.addEventListener('resize', refresh);
+  refresh();
+}
+
 function update() {
   if (MOBILE.matches) applyMobileLayout();
   else restoreAll();
+  watchTabScroll();
 }
 
 if (document.readyState === 'loading') {
