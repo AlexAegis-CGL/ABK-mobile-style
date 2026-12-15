@@ -6,12 +6,15 @@
 const MOBILE = window.matchMedia('(max-width: 820px)');
 const moved = []; // { el, marker } pour pouvoir annuler
 
+const movedNodes = new WeakSet(); // éléments et nœuds texte déplacés
+
 function moveTo(el, parent, before = null) {
-  if (!el || !parent || el.dataset.abkMoved) return;
+  if (!el || !parent || movedNodes.has(el)) return;
   const marker = document.createComment('abk-origin');
   el.parentNode.insertBefore(marker, el);
   parent.insertBefore(el, before);
-  el.dataset.abkMoved = '1';
+  movedNodes.add(el);
+  if (el.dataset) el.dataset.abkMoved = '1';
   moved.push({ el, marker });
 }
 
@@ -151,10 +154,13 @@ function restoreAll() {
     const { el, marker } = moved.pop();
     marker.parentNode.insertBefore(el, marker);
     marker.remove();
-    delete el.dataset.abkMoved;
+    movedNodes.delete(el);
+    if (el.dataset) delete el.dataset.abkMoved;
   }
-  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar').forEach((w) => w.remove());
-    document.querySelectorAll('.abk-classified-row').forEach((r) => r.remove());
+  document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar, .abk-product-specs, .abk-spec').forEach((w) => w.remove());
+    document.querySelectorAll('.abk-product, .abk-product-stats').forEach((e) => e.classList.remove('abk-product', 'abk-product-stats'));
+  document.querySelectorAll('[data-abk-product]').forEach((e) => delete e.dataset.abkProduct);
+  document.querySelectorAll('.abk-classified-row').forEach((r) => r.remove());
   document.querySelectorAll('[data-abk-classified]').forEach((e) => delete e.dataset.abkClassified);
   document.querySelectorAll('.abk-classified, .abk-classified-actions').forEach((e) => e.classList.remove('abk-classified', 'abk-classified-actions'));
   document.querySelectorAll('[data-abk-event]').forEach((e) => delete e.dataset.abkEvent);
@@ -408,6 +414,48 @@ function layoutClassifieds() {
   });
 }
 
+// Shopping, liste : chaque produit (bloc flottant de 175 px) devient une ligne.
+function markProducts() {
+  document.querySelectorAll('#bodycontainer .title3 > a[href*="/product/item/"]').forEach((a) => {
+    const cell = a.parentElement.parentElement;
+    if (cell && /width:\s*175px/.test(cell.getAttribute('style') || '')) cell.classList.add('abk-product');
+  });
+}
+
+// Shopping, fiche produit : caractéristiques (texte libre séparé par des
+// <br>) regroupées sur une ligne, pictos sur la 2e ligne.
+function layoutProductItem() {
+  const desc = document.querySelector('#bodycontainer .partbox > .product_item_desc');
+  const box = desc && desc.parentElement;
+  if (!box || box.dataset.abkProduct) return;
+  const h1 = box.querySelector(':scope > h1');
+  const stats = h1 && h1.nextElementSibling;
+  if (!stats || !stats.querySelector('a[href*="#comments"]')) return;
+  box.dataset.abkProduct = '1';
+
+  // nœuds entre les pictos et le séparateur / la description
+  const nodes = [];
+  for (let n = stats.nextSibling; n && !(n.nodeType === 1 && n.matches('.sep1, .product_item_desc')); n = n.nextSibling) nodes.push(n);
+
+  const specs = document.createElement('div');
+  specs.className = 'abk-product-specs';
+  box.insertBefore(specs, stats);
+  let group = null;
+  nodes.forEach((n) => {
+    if (n.nodeType === 1 && n.tagName === 'BR') { group = null; moveTo(n, specs); return; } // <br> masqués (sinon : vide sous les pictos)
+    if (n.nodeType === 3 && !n.textContent.trim()) return;
+    if (!group) {
+      group = document.createElement('span');
+      group.className = 'abk-spec';
+      specs.appendChild(group);
+    }
+    moveTo(n, group);
+  });
+
+  stats.classList.add('abk-product-stats');
+  moveTo(stats, box, specs.nextSibling);
+}
+
 function modernizeForms() {
   document.querySelectorAll('#bodycontainer form').forEach((form) => {
     if (form.querySelector('input[type="password"]')) return; // connexion : on n'y touche pas
@@ -437,6 +485,8 @@ function update() {
     safe('tri', markSortBars);
     safe('évènements', layoutEvents);
     safe('annonces', layoutClassifieds);
+    safe('produits', markProducts);
+    safe('fiche produit', layoutProductItem);
     safe('filtres', collapseFilters); // après modernizeForms (cible form.abk-form)
   } else {
     safe('restauration', restoreAll);

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.6.6
+@version      0.7.0
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -438,6 +438,52 @@
   .abk-classified-actions .title4 {
     float: none !important; margin: 0 0 0 auto !important; white-space: nowrap;
   }
+
+  /* ---------- Shopping (classes posées par src/mobile.js) ---------- */
+  /* Liste : un produit par ligne, vignette à gauche, titre et pictos à droite */
+  .abk-product {
+    float: none !important; width: auto !important; margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: 110px 1fr;
+    grid-template-areas: "img title" "img stats";
+    grid-template-rows: auto 1fr;
+    column-gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  .abk-product > .title3 { grid-area: title; min-height: 0 !important; margin: 0 0 6px !important; }
+  .abk-product > .title4 { grid-area: stats; text-align: left !important; }
+  .abk-product > div:not(.title3):not(.title4) { grid-area: img; margin: 0 !important; }
+  .abk-product > div:not(.title3):not(.title4) > div {
+    width: 110px !important; height: auto !important; max-height: 120px;
+  }
+  .abk-product > div:not(.title3):not(.title4) img { max-width: 110px !important; height: auto !important; display: block; }
+
+  /* Fiche : caractéristiques sur une ligne, pictos dessous, image pleine
+     largeur puis description */
+  .abk-product-specs {
+    display: flex; flex-wrap: nowrap; align-items: baseline;
+    margin: 4px 0;
+    white-space: nowrap; font-size: 14px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .abk-product-specs::-webkit-scrollbar { display: none; }
+  .abk-product-specs br { display: none; }
+  .abk-spec ~ .abk-spec::before { content: "·"; margin: 0 8px; color: #999; }
+  .abk-product-stats {
+    float: none !important; text-align: left !important;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    margin: 0 0 8px;
+  }
+  .abk-product-stats .title4 { margin: 0 0 0 auto !important; }
+  .product_item_desc > .product_item_comment_pics {
+    float: none !important; width: auto !important;
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin: 8px 0 12px !important;
+  }
+  .product_item_desc .product_item_descpicbox { float: none !important; margin: 0 !important; }
+  .product_item_desc .product_item_descpicbox.firstpic { flex: 0 0 100%; }
+  .product_item_desc .firstpic img { max-width: 100% !important; max-height: none !important; width: 100%; height: auto; display: block; }
 
   /* ---------- Pagination ---------- */
   /* Sur une seule ligne : pas de libellé « Pages : », cases de 36 px,
