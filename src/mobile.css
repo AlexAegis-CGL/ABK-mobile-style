@@ -680,16 +680,18 @@
   .gallery_picview_imgbox { float: none !important; width: auto !important; max-width: 100%; }
   .gallery_picview_imgbox > div { max-width: 100%; }
   #picdisp { max-width: 100% !important; width: auto !important; height: auto !important; }
-  /* Flèches précédente / suivante : posées en haut de l'image, sur un rond
-     sombre (leur marge de 395 px repoussait l'image vers le bas) */
-  .gallery_picback { position: relative; }
-  .gallery_picback > .gallery_picarrow {
-    position: absolute; top: 36px; z-index: 2;
-    float: none !important; margin: 0 !important;
-    border-radius: 50%; background-color: rgba(0, 0, 0, 0.45) !important;
+  /* Flèches précédente / suivante : sur une ligne entre l'image et les
+     miniatures (leur marge de 395 px repoussait l'image vers le bas).
+     La boîte de l'image est « dissoute » pour intercaler les flèches. */
+  .gallery_picback { display: flex; flex-wrap: wrap; align-items: center; }
+  .gallery_picview_imgbox { display: contents !important; }
+  .gallery_picview_imgbox > div[style*="position: relative"] { order: 0; flex: 1 1 100%; }
+  .gallery_picview_imgbox > div:not([style*="position: relative"]) {
+    order: 2; flex: 1 1 100%; margin: 4px 0 10px !important;
+    display: flex; flex-wrap: wrap; justify-content: center;
   }
-  .gallery_picback > #arrowleft { left: 14px; }
-  .gallery_picback > #arrowright { right: 14px; left: auto; }
+  .gallery_picback > .gallery_picarrow { order: 1; float: none !important; margin: 10px 14px 0 !important; }
+  .gallery_picback > #arrowright { margin-left: auto !important; }
 
   /* ---------- Profil ---------- */
   /* « Utilisateur connecté » : centré au lieu de flotter à droite */
