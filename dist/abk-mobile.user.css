@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.8.5
+@version      0.8.6
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -750,6 +750,30 @@
     font-size: 15px; line-height: 1.5; text-align: left !important;
     overflow-wrap: anywhere;
   }
+
+  /* Liste des conversations : profil (et « NON LU ») sur une ligne, puis
+     les extraits de messages en pleine largeur */
+  .message_list_message {
+    display: grid !important;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px; align-items: center;
+    padding: 10px 0 !important;
+  }
+  .message_list_message > .authorboxsmall {
+    grid-column: 1; grid-row: 1; float: none !important; margin: 0 !important;
+  }
+  .message_list_messagebody { display: contents !important; }
+  .message_list_messagebody > div:has(> .isnewbox) {
+    grid-column: 2; grid-row: 1; float: none !important; margin: 0 !important;
+  }
+  .message_list_messagebody > div[style*="margin-left: 90px"] {
+    grid-column: 1 / -1; grid-row: 2;
+    margin: 8px 0 0 !important; min-height: 0 !important;
+    font-size: 15px; line-height: 1.4;
+  }
+  .message_list_messagebody > div[style*="margin-left: 90px"] > div { padding: 4px 0 !important; }
+  .message_list_messagebody > div[style*="margin-left: 90px"] > div[style*="font-size: 11px"] { font-size: 13px !important; }
+  .message_list_messagebody .title4 { font-size: 12px; line-height: 1.4; margin-bottom: 2px; text-align: left !important; }
 
   /* Bloc de réponse : sans le profil, pleine largeur ; statut en ligne,
      puis le champ, puis le bouton Envoyer (style du bouton Rechercher) */
