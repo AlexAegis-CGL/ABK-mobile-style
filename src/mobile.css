@@ -646,6 +646,51 @@
   /* Texte de l'histoire : 60 px / 90 px de marge intérieure sur ordinateur */
   .lib_textbox { padding: 16px 12px !important; }
 
+  /* ---------- Images : page d'une image ---------- */
+  /* En-tête compact : petit avatar et pseudo à gauche, titre et texte à droite,
+     fond réduit */
+  body:has(.gallery_picview_imgbox) .maincontentlarge > div[style*="background"] {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px !important;
+  }
+  body:has(.gallery_picview_imgbox) .maincontentlarge .authorboxlarge {
+    flex: 0 0 72px; width: 72px !important; margin: 0 !important;
+  }
+  body:has(.gallery_picview_imgbox) .maincontentlarge .authorboxlarge img {
+    width: 72px !important; height: 72px !important; object-fit: cover;
+  }
+  body:has(.gallery_picview_imgbox) .maincontentlarge .authorbox_nickname {
+    padding: 2px 0 !important; font-size: 12px !important;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  body:has(.gallery_picview_imgbox) .maincontentlarge .authorbox_back {
+    flex: 1 1 auto; min-width: 0; margin: 0 !important; padding: 6px 8px !important;
+  }
+  body:has(.gallery_picview_imgbox) .maincontentlarge .authorbox_back div[style*="width: 180px"] { display: none !important; }
+  body:has(.gallery_picview_imgbox) .maincontentlarge .authorbox_back div[style*="font-size: 16px"] {
+    font-size: 14px !important; margin-bottom: 2px !important; overflow-wrap: anywhere;
+  }
+  body:has(.gallery_picview_imgbox) .maincontentlarge .authorbox_back div[style*="max-height: 100px"] {
+    max-height: 60px !important; padding-right: 0 !important;
+    font-size: 13px; line-height: 1.35; text-align: left !important;
+  }
+  body:has(.gallery_picview_imgbox) .maincontentlarge .authorbox_back .sep1 { margin: 4px 0 !important; }
+
+  /* Image : tient dans la largeur de l'écran */
+  .gallery_picview_imgbox { float: none !important; width: auto !important; max-width: 100%; }
+  .gallery_picview_imgbox > div { max-width: 100%; }
+  #picdisp { max-width: 100% !important; width: auto !important; height: auto !important; }
+  /* Flèches précédente / suivante : posées en haut de l'image, sur un rond
+     sombre (leur marge de 395 px repoussait l'image vers le bas) */
+  .gallery_picback { position: relative; }
+  .gallery_picback > .gallery_picarrow {
+    position: absolute; top: 36px; z-index: 2;
+    float: none !important; margin: 0 !important;
+    border-radius: 50%; background-color: rgba(0, 0, 0, 0.45) !important;
+  }
+  .gallery_picback > #arrowleft { left: 14px; }
+  .gallery_picback > #arrowright { right: 14px; left: auto; }
+
   /* ---------- Profil ---------- */
   /* « Utilisateur connecté » : centré au lieu de flotter à droite */
   div[style*="rgba(33,174,0"][style*="float: right"] {

@@ -1,6 +1,6 @@
 {
   "name": "abk-mobile",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Surcouche CSS/userscript non officielle pour une lecture confortable sur mobile",
   "type": "module",
