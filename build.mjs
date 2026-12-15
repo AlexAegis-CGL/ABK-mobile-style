@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const css = readFileSync('src/mobile.css', 'utf8');
+const js = readFileSync('src/mobile.js', 'utf8').trim().replace(/^/gm, '  ');
 const version = pkg.version;
 const RAW = 'https://github.com/AlexAegis-CGL/ABK-mobile-style/raw/main/dist';
 const desc ='Surcouche non officielle pour une lecture confortable sur téléphone.';
@@ -63,6 +64,9 @@ const userscript = `// ==UserScript==
     if (s) document.head.appendChild(s);
     ensureViewport();
   });
+
+  // ---- src/mobile.js ----
+${js}
 })();
 `;
 

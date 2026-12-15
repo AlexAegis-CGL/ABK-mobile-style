@@ -17,7 +17,10 @@ qui forcent la largeur de l'appareil.
 ## Ce que fait la surcouche (écrans ≤ 820 px uniquement)
 
 - Page d'avertissement d'entrée sur une colonne, gros boutons.
-- En-tête compact : logo, recherche pleine largeur, liens de connexion ; bannière 468×60 masquée.
+- En-tête compact : logo, nombre de connectés et **Déconnexion** sur la même ligne ;
+  liens du compte (pseudo, Activités, Messages…) agrandis et espacés ; drapeaux sur une ligne à part ;
+  bannière 468×60 masquée.
+- Barre de recherche déplacée en haut du pied de page.
 - Menu principal et onglets de section en **bande défilante horizontale**.
 - Mise en page sur une colonne : le contenu d'abord, la barre latérale (connexion, pub, traduction…) ensuite.
 - Actualités, catégories, commentaires, pagination, formulaires (connexion/inscription) et pied de page adaptés.
@@ -47,11 +50,13 @@ Autres navigateurs Android acceptant les extensions (Kiwi, Edge Canary, Lemur…
 ### Ordinateur
 - Userscript : Tampermonkey / Violentmonkey, comme ci-dessus.
 - CSS seul : extension **Stylus**, puis ouvrez le lien du userstyle.
+  Les déplacements d'éléments (recherche, déconnexion, drapeaux) ne sont pas disponibles en CSS seul.
 
 ## Développement
 
 ```
-src/mobile.css   ← la seule source à modifier
+src/mobile.css   ← la mise en forme
+src/mobile.js    ← les déplacements d'éléments (recherche, déconnexion, drapeaux)
 build.mjs        ← génère les fichiers de dist/
 dist/            ← fichiers installables (commités pour l'installation en un clic)
 ```

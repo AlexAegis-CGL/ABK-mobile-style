@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.2.0
+@version      0.3.0
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -110,13 +110,37 @@
     padding-top: 0 !important;
     height: auto !important;
   }
+  /* Liens du compte (pseudo, Activités, Messages…) : cibles tactiles plus grandes */
   #usercontainer .userlinks {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px;
+    padding: 6px 0 2px;
   }
+  #usercontainer .userlinks a {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 2px;
+    font-size: 16px !important;
+    min-height: 40px;
+  }
+  #usercontainer .vertsep { display: none; }
+
+  /* Déconnexion : en haut à droite, ligne du logo (déplacée par le userscript) */
+  #topcontainerbox a.abk-logout {
+    margin-left: auto;
+    padding: 8px 2px;
+    font-size: 15px;
+  }
+
+  /* Drapeaux : ligne à part sous les liens (créée par le userscript) */
+  .abk-flags { display: flex; gap: 16px; padding: 4px 0 6px; }
+  .abk-flags a { display: inline-block; padding: 6px 2px; }
+  .abk-flags img { width: 22px !important; height: auto !important; }
+
+  /* Recherche : déplacée en haut du pied de page par le userscript.
+     Sans userscript (userstyle seul), elle reste dans l'en-tête. */
   #searchcontainer { float: none !important; margin: 0 !important; flex: 1 1 100%; }
   #searchcontainer input[type="text"] { width: 100% !important; padding: 6px 8px; }
-  #usercontainer .vertsep { display: none; }
-  #usercontainer .userlinks a { padding: 4px 0; }
+  #infocontainer #searchcontainer { padding: 4px 12px 16px; }
+  #infocontainer #searchcontainer input[type="text"] { padding: 10px !important; }
   #banner1 { display: none !important; } /* bannière 468x60 inutilisable sur mobile */
 
   /* Menu : bande défilante horizontale */
