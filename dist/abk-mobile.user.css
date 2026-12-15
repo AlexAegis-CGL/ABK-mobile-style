@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ABK Mobile
 @namespace    abk-mobile
-@version      0.6.4
+@version      0.6.5
 @description  Surcouche non officielle pour une lecture confortable sur téléphone. (sans le meta viewport : préférez le userscript sur téléphone)
 @license      MIT
 @homepageURL  https://github.com/AlexAegis-CGL/ABK-mobile-style
@@ -415,6 +415,40 @@
   }
   .abk-event-stats .vertsep { margin: 0 4px; }
   .abk-event-stats .title4 { margin: 0 0 0 auto !important; }
+
+  /* ---------- Annonces diverses (classes posées par src/mobile.js) ---------- */
+  .abk-classified .classified_contentbox > .title3 { margin: 0 0 4px !important; }
+  .abk-classified-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .abk-classified-row .classified_contentboxinfo { flex: 1 1 auto; min-width: 0; margin: 0 !important; }
+  .abk-classified-row .classified_contentboxinfo br { display: none; }
+  .abk-classified-row .authorboxmed {
+    float: none !important; width: auto !important; margin: 0 !important;
+    flex: 0 0 auto;
+    display: flex; align-items: center; gap: 6px;
+    /* pastille : on garde le fond du site (couleur selon le profil) */
+    min-height: 0 !important; padding: 3px 10px 3px 3px !important;
+    border-radius: 999px !important; font-size: 13px;
+  }
+  .abk-classified-row .authorboxmed br { display: none; }
+  .abk-classified-row .authorboxmed img {
+    width: 32px !important; height: 32px !important; margin: 0 !important;
+    border-radius: 50%; object-fit: cover; display: block;
+  }
+  .abk-classified .classified_contentbox > div[style*="margin-right"] {
+    margin: 10px 0 12px !important;
+  }
+  .abk-classified-actions {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 13px;
+  }
+  .abk-classified-actions .vertsep { margin: 0 2px; }
+  .abk-classified-actions .title4 {
+    float: none !important; margin: 0 0 0 auto !important; white-space: nowrap;
+  }
 
   /* ---------- Pagination ---------- */
   /* Sur une seule ligne : pas de libellé « Pages : », cases de 36 px,

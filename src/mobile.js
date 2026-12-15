@@ -111,6 +111,19 @@ function collapseCategories() {
       return;
     }
 
+    // Annonces diverses : les entrées partagent un bloc avec le formulaire
+    const inner = [...list.children].find((c) => c.tagName === 'DIV'
+      && c.querySelectorAll(':scope > .categactive, :scope > .categinactive').length >= 3);
+    if (inner) {
+      const kids = [...inner.children];
+      const idx = kids.map((c, i) => (c.matches('.categactive, .categinactive') ? i : -1)).filter((i) => i >= 0);
+      const run = kids.slice(idx[0], idx[idx.length - 1] + 1); // entrées + séparateurs entre elles
+      list.dataset.abkCateg = '1';
+      const details = makeFold('abk-categ', selectionName(inner), run[0]);
+      run.forEach((e) => moveTo(e, details));
+      return;
+    }
+
     // Shopping : un bloc (sans formulaire) qui contient catégories et marques
     const block = [...list.children].find((c) => c.tagName === 'DIV' && !c.querySelector('form')
       && c.querySelectorAll('a').length >= 4);
@@ -141,7 +154,10 @@ function restoreAll() {
     delete el.dataset.abkMoved;
   }
   document.querySelectorAll('.abk-flags, .abk-gal-col, .abk-categ, .abk-filters, .abk-sortbar').forEach((w) => w.remove());
-    document.querySelectorAll('[data-abk-event]').forEach((e) => delete e.dataset.abkEvent);
+    document.querySelectorAll('.abk-classified-row').forEach((r) => r.remove());
+  document.querySelectorAll('[data-abk-classified]').forEach((e) => delete e.dataset.abkClassified);
+  document.querySelectorAll('.abk-classified, .abk-classified-actions').forEach((e) => e.classList.remove('abk-classified', 'abk-classified-actions'));
+  document.querySelectorAll('[data-abk-event]').forEach((e) => delete e.dataset.abkEvent);
   document.querySelectorAll('.abk-event, .abk-event-title, .abk-event-stats, .abk-event-state').forEach((e) => e.classList.remove('abk-event', 'abk-event-title', 'abk-event-stats', 'abk-event-state'));
   document.querySelectorAll('[data-abk-fold]').forEach((f) => delete f.dataset.abkFold);
   document.querySelectorAll('[data-abk-gallery]').forEach((b) => delete b.dataset.abkGallery);
@@ -361,6 +377,37 @@ function layoutEvents() {
   });
 }
 
+// Annonces diverses : titre en tête sur toute la largeur, région et profil
+// partagent la 2e ligne, texte pleine largeur, « il y a X jours » rejoint la
+// ligne d'actions (Répondre, Signaler) en bas.
+function layoutClassifieds() {
+  document.querySelectorAll('.classified_container').forEach((c) => {
+    const box = c.querySelector(':scope > .classified_contentbox');
+    const title = box && box.querySelector(':scope > .title3');
+    if (!title || c.dataset.abkClassified) return;
+    c.dataset.abkClassified = '1';
+    c.classList.add('abk-classified');
+    moveTo(title, box, box.firstChild);
+
+    const info = box.querySelector(':scope > .classified_contentboxinfo');
+    const author = box.querySelector(':scope > .authorboxmed');
+    if (info && author) {
+      const row = document.createElement('div');
+      row.className = 'abk-classified-row';
+      box.insertBefore(row, info);
+      moveTo(info, row);
+      moveTo(author, row);
+    }
+
+    const date = box.querySelector(':scope > .title4');
+    const actions = c.querySelector(':scope > div[style*="clear: both"]');
+    if (date && actions) {
+      actions.classList.add('abk-classified-actions');
+      moveTo(date, actions);
+    }
+  });
+}
+
 function modernizeForms() {
   document.querySelectorAll('#bodycontainer form').forEach((form) => {
     if (form.querySelector('input[type="password"]')) return; // connexion : on n'y touche pas
@@ -389,6 +436,7 @@ function update() {
     safe('catégories', collapseCategories);
     safe('tri', markSortBars);
     safe('évènements', layoutEvents);
+    safe('annonces', layoutClassifieds);
     safe('filtres', collapseFilters); // après modernizeForms (cible form.abk-form)
   } else {
     safe('restauration', restoreAll);
